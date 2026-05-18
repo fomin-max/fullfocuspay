@@ -40,6 +40,10 @@ Desktop.ini
 # Archives and reference material (not part of the project source)
 *.zip
 _analysis/
+prev_project/
+
+# TypeScript incremental build info
+*.tsbuildinfo
 
 # Prisma generated client (regenerated via `prisma generate`)
 apps/api/src/generated/
