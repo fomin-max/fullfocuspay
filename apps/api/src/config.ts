@@ -18,7 +18,8 @@ export const config = {
     foreignPercentCard: Number(process.env.FOREIGN_PERCENT_CARD) || 7,
   },
   payment: {
-    ourPercent: Number(process.env.OUR_PERCENT) || 5,
+    ourPercentSbp: Number(process.env.OUR_PERCENT_SBP) || 2.5,
+    ourPercentCard: Number(process.env.OUR_PERCENT_CARD) || 3,
   },
   resendApiKey: process.env.RESEND_API_KEY || '',
   resendFrom: process.env.RESEND_FROM || 'Full Focus Pay <noreply@fullfocuspay.ru>',

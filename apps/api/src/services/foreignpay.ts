@@ -121,7 +121,9 @@ export function calculateSteamAmount(netAmount: number, payType: 'sbp' | 'card')
   const foreignPercent = payType === 'card'
     ? config.foreignPay.foreignPercentCard
     : config.foreignPay.foreignPercentSbp
-  const ourPercent = config.payment.ourPercent
+  const ourPercent = payType === 'card'
+    ? config.payment.ourPercentCard
+    : config.payment.ourPercentSbp
   const markup = Math.round(netAmount * (foreignPercent + ourPercent) / 100)
   return netAmount + markup
 }
