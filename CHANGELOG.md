@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.2.1] — 2026-05-18
+
+### Деплой на VPS
+- VPS Timeweb Cloud (147.45.183.250, Ubuntu 24.04, СПб) — nginx + PM2 + Let's Encrypt
+- SSL сертификат через DNS challenge (certbot + REG.RU TXT запись)
+- nginx: reverse proxy порт 80/443 → Next.js :3000, `/api/` → Fastify :3001
+- HTTP → HTTPS редирект
+- Удалены AAAA записи REG.RU (мешали Let's Encrypt challenge)
+
+### ForeignPay
+- Переключён с тестового токена на боевой — ваучеры и топапы теперь работают
+- Steam карточный эквайринг временно недоступен на стороне ForeignPay
+
+### Steam топап
+- Карточный метод оплаты задизейблен (бейдж "SOON") до готовности эквайринга
+
 ## [1.2.0] — 2026-05-17
 
 ### Авторизация (Email OTP)

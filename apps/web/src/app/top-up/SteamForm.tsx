@@ -385,42 +385,67 @@ export function SteamForm() {
               {t('payMethodLabel')}
             </label>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {([
-                { id: 'sbp', label: t('sbpName'), sub: t('sbpSub') },
-                { id: 'card', label: t('cardName'), sub: t('cardSub') },
-              ] as const).map(({ id, label, sub }) => (
-                <button
-                  key={id}
-                  onClick={() => handlePayTypeChange(id)}
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: 12,
-                    padding: '12px 16px',
-                    background: payType === id ? 'rgba(102,50,250,0.1)' : 'rgba(242,242,247,0.04)',
-                    border: `1px solid ${payType === id ? 'rgba(102,50,250,0.4)' : 'var(--pay-border-2)'}`,
-                    borderRadius: 'var(--pay-radius-sm)',
-                    cursor: 'pointer',
-                    textAlign: 'left',
-                    transition: 'border-color 0.12s, background 0.12s',
-                    width: '100%',
-                  }}
-                >
-                  <div style={{
-                    width: 18, height: 18, borderRadius: '50%', flexShrink: 0,
-                    border: `2px solid ${payType === id ? 'var(--pay-brand)' : 'var(--pay-border-2)'}`,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  }}>
-                    {payType === id && (
-                      <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--pay-brand)' }} />
-                    )}
+              {/* SBP — active */}
+              <button
+                onClick={() => handlePayTypeChange('sbp')}
+                style={{
+                  display: 'flex', alignItems: 'center', gap: 12,
+                  padding: '12px 16px',
+                  background: payType === 'sbp' ? 'rgba(102,50,250,0.1)' : 'rgba(242,242,247,0.04)',
+                  border: `1px solid ${payType === 'sbp' ? 'rgba(102,50,250,0.4)' : 'var(--pay-border-2)'}`,
+                  borderRadius: 'var(--pay-radius-sm)',
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                  transition: 'border-color 0.12s, background 0.12s',
+                  width: '100%',
+                }}
+              >
+                <div style={{
+                  width: 18, height: 18, borderRadius: '50%', flexShrink: 0,
+                  border: `2px solid ${payType === 'sbp' ? 'var(--pay-brand)' : 'var(--pay-border-2)'}`,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                }}>
+                  {payType === 'sbp' && (
+                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--pay-brand)' }} />
+                  )}
+                </div>
+                <div>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--pay-fg-1)', fontFamily: 'var(--pay-font-sans)' }}>
+                    {t('sbpName')}
                   </div>
-                  <div>
-                    <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--pay-fg-1)', fontFamily: 'var(--pay-font-sans)' }}>
-                      {label}
-                    </div>
-                    <div style={{ fontSize: 12, color: 'var(--pay-fg-3)', marginTop: 2 }}>{sub}</div>
+                  <div style={{ fontSize: 12, color: 'var(--pay-fg-3)', marginTop: 2 }}>{t('sbpSub')}</div>
+                </div>
+              </button>
+
+              {/* Card — disabled, coming soon */}
+              <div style={{
+                display: 'flex', alignItems: 'center', gap: 12,
+                padding: '12px 16px',
+                background: 'rgba(242,242,247,0.02)',
+                border: '1px solid var(--pay-border-1)',
+                borderRadius: 'var(--pay-radius-sm)',
+                opacity: 0.5,
+                cursor: 'not-allowed',
+              }}>
+                <div style={{
+                  width: 18, height: 18, borderRadius: '50%', flexShrink: 0,
+                  border: '2px solid var(--pay-border-2)',
+                }} />
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--pay-fg-1)', fontFamily: 'var(--pay-font-sans)' }}>
+                    {t('cardName')}
                   </div>
-                </button>
-              ))}
+                  <div style={{ fontSize: 12, color: 'var(--pay-fg-3)', marginTop: 2 }}>{t('cardSub')}</div>
+                </div>
+                <div style={{
+                  fontSize: 11, fontWeight: 600, color: 'var(--pay-fg-3)',
+                  background: 'rgba(242,242,247,0.08)',
+                  border: '1px solid var(--pay-border-2)',
+                  borderRadius: 6, padding: '3px 8px', letterSpacing: '0.04em',
+                }}>
+                  SOON
+                </div>
+              </div>
             </div>
           </div>
         )}
