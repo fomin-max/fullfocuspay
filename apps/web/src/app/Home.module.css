@@ -1,0 +1,225 @@
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(70% 50% at 85% -10%, rgba(102,50,250,0.18) 0%, rgba(8,2,35,0) 60%),
+    radial-gradient(50% 40% at 0% 0%, rgba(0,255,182,0.07) 0%, rgba(8,2,35,0) 55%),
+    var(--pay-bg-0);
+}
+
+.main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 40px 80px;
+}
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  background: var(--pay-grad-deep);
+  border: 1px solid var(--pay-border-2);
+  border-radius: var(--pay-radius-xl);
+  padding: 40px 48px;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+
+.heroBloom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 80% at 90% 20%, rgba(102,50,250,0.4) 0%, transparent 60%),
+    radial-gradient(30% 50% at 100% 100%, rgba(0,255,182,0.15) 0%, transparent 60%);
+}
+
+.heroGrid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(242,242,247,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242,242,247,0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(70% 70% at 20% 40%, black 0%, transparent 70%);
+  mask-image: radial-gradient(70% 70% at 20% 40%, black 0%, transparent 70%);
+}
+
+.heroInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.heroContent { flex: 1; min-width: 0; }
+
+.livePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px 0 10px;
+  border-radius: var(--pay-radius-full);
+  background: var(--pay-success-subtle);
+  border: 1px solid rgba(0,255,182,0.22);
+  color: var(--pay-success);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pay-success);
+  animation: pulse-dot 1.8s ease infinite;
+  display: inline-block;
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--pay-font-sans);
+  font-size: 52px;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--pay-fg-1);
+}
+
+.subline {
+  margin: 16px 0 0;
+  color: var(--pay-fg-2);
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 420px;
+}
+
+.heroBtns {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btnPrimary {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--pay-radius-sm);
+  background: var(--pay-brand);
+  color: var(--pay-fg-1);
+  font-family: var(--pay-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 0 1px var(--pay-brand-press) inset, 0 6px 20px rgba(102,50,250,0.35);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btnGhost {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--pay-radius-sm);
+  background: rgba(242,242,247,0.04);
+  color: var(--pay-fg-1);
+  border: 1px solid var(--pay-border-2);
+  font-family: var(--pay-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Stats column (right side) */
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 200px;
+  flex-shrink: 0;
+}
+
+.stat {
+  background: rgba(242,242,247,0.04);
+  border: 1px solid var(--pay-border-1);
+  border-radius: var(--pay-radius-md);
+  padding: 14px 20px;
+}
+
+.statValue {
+  font-family: var(--pay-font-sans);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--pay-fg-1);
+}
+
+.statLabel {
+  font-size: 12px;
+  color: var(--pay-fg-3);
+  margin-top: 2px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* ── Groups section ── */
+.groupsHead {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--pay-fg-1);
+}
+
+/* ── Responsive ── */
+
+/* Tablet: hide stats column, reduce sizes */
+@media (max-width: 860px) {
+  .main { padding: 32px 24px 64px; }
+  .hero { padding: 32px 32px; }
+  .headline { font-size: 40px; }
+  .stats { display: none; }
+}
+
+/* Tiny phones — hide stats entirely */
+@media (max-width: 420px) {
+  .stats { display: none !important; }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .main { padding: 16px 16px 60px; }
+  .hero { padding: 24px 20px 28px; border-radius: var(--pay-radius-lg); }
+  .heroInner { flex-direction: column; align-items: flex-start; }
+  .headline { font-size: 34px; }
+  .subline { font-size: 14px; max-width: 100%; }
+  .heroBtns { flex-direction: column; gap: 10px; margin-top: 24px; width: 100%; }
+  .btnPrimary { width: 100%; justify-content: center; }
+  .btnGhost  { width: 100%; justify-content: center; }
+
+  /* Stats row at the bottom on mobile */
+  .stats {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 24px;
+  }
+  .stat {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+  }
+  .statValue { font-size: 20px; }
+  .statLabel { font-size: 10px; }
+}

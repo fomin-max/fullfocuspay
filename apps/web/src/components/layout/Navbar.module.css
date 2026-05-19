@@ -239,3 +239,136 @@
 .loginBtn:hover {
   opacity: 0.85;
 }
+
+/* Hamburger button (mobile only) */
+.burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--pay-radius-sm);
+  background: var(--pay-surface-1);
+  border: 1px solid var(--pay-border-2);
+  color: var(--pay-fg-2);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--pay-duration-fast) var(--pay-ease),
+              color var(--pay-duration-fast) var(--pay-ease);
+}
+
+.burger:hover {
+  background: var(--pay-surface-2);
+  color: var(--pay-fg-1);
+}
+
+/* Mobile drawer */
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  display: flex;
+  flex-direction: column;
+  padding-top: 64px;
+}
+
+.mobileScrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 2, 35, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.mobilePanel {
+  position: relative;
+  z-index: 1;
+  background: var(--pay-bg-1);
+  border-bottom: 1px solid var(--pay-border-1);
+  padding: 12px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: slideDown var(--pay-duration-base) var(--pay-ease);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.mobileLink {
+  height: 44px;
+  padding: 0 12px;
+  border-radius: var(--pay-radius-sm);
+  display: flex;
+  align-items: center;
+  color: var(--pay-fg-2);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: var(--pay-font-sans);
+  transition: background var(--pay-duration-fast) var(--pay-ease),
+              color var(--pay-duration-fast) var(--pay-ease);
+}
+
+.mobileLink:hover {
+  background: var(--pay-surface-1);
+  color: var(--pay-fg-1);
+}
+
+.mobileLinkActive {
+  color: var(--pay-fg-1);
+  background: var(--pay-brand-subtle);
+}
+
+.mobileSearchWrap {
+  position: relative;
+  margin-top: 8px;
+}
+
+.mobileSearchInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 36px;
+  border-radius: var(--pay-radius-sm);
+  background: var(--pay-surface-1);
+  border: 1px solid var(--pay-border-2);
+  color: var(--pay-fg-1);
+  font-family: var(--pay-font-sans);
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color var(--pay-duration-fast) var(--pay-ease),
+              box-shadow var(--pay-duration-fast) var(--pay-ease);
+}
+
+.mobileSearchInput::placeholder { color: var(--pay-fg-4); }
+
+.mobileSearchInput:focus {
+  border-color: var(--pay-brand);
+  box-shadow: var(--pay-shadow-glow);
+}
+
+.mobileSearchIcon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--pay-fg-3);
+  pointer-events: none;
+  display: flex;
+}
+
+/* ── Responsive breakpoints ── */
+
+@media (max-width: 1080px) {
+  .nav { padding: 0 20px; }
+  .searchWrap { display: none; }
+}
+
+@media (max-width: 768px) {
+  .navLinks { display: none; }
+  .burger { display: flex; }
+  .accountName { display: none; }
+}

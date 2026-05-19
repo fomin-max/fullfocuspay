@@ -15,7 +15,10 @@ async function getGroups() {
   }
 }
 
-export const metadata = { title: 'Services — Full Focus Pay' }
+export async function generateMetadata() {
+  const t = await getTranslations('services')
+  return { title: `${t('title')} — Full Focus Pay` }
+}
 
 export default async function ServicesPage({
   searchParams,

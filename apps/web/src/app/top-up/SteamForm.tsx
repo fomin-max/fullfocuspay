@@ -1,5 +1,5 @@
 'use client'
-import { useState, useCallback, useRef } from 'react'
+import { useState, useCallback, useRef, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'
@@ -64,6 +64,9 @@ export function SteamForm() {
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const checkingRef = useRef(false)
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => () => { if (debounceRef.current) clearTimeout(debounceRef.current) }, [])
 
   const fetchRate = useCallback(async (netAmount: number, pt: 'sbp' | 'card') => {
     setRateLoading(true)
@@ -214,13 +217,19 @@ export function SteamForm() {
             <input
               value={login}
               onChange={e => {
-                setLogin(e.target.value)
-                if (checkState !== 'idle') {
-                  setCheckState('idle')
-                  setTransactionId(null)
+                const val = e.target.value
+                setLogin(val)
+                setCheckState('idle')
+                setTransactionId(null)
+                if (debounceRef.current) clearTimeout(debounceRef.current)
+                if (val.trim().length >= 2) {
+                  debounceRef.current = setTimeout(() => checkAccount(val), 600)
                 }
               }}
-              onBlur={e => checkAccount(e.target.value)}
+              onBlur={e => {
+                if (debounceRef.current) clearTimeout(debounceRef.current)
+                checkAccount(e.target.value)
+              }}
               placeholder={t('loginPlaceholder')}
               style={{
                 width: '100%',

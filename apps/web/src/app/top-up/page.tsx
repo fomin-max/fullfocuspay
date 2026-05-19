@@ -4,7 +4,7 @@ import { SteamForm } from './SteamForm'
 
 export async function generateMetadata() {
   const t = await getTranslations('topup')
-  return { title: `${t('title')} — Full Focus Pay` }
+  return { title: `${t('pageTitle')} — Full Focus Pay` }
 }
 
 export default async function TopUpPage() {

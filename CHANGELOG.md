@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.3.0] — 2026-05-19
+
+### Лого и брендинг
+- Новый логотип: двойные шевроны >> на фиолетовом фоне (#863bff) — navbar + favicon
+- `src/app/icon.svg` — фавиконка подхватывается Next.js App Router автоматически
+- `public/assets/logo-pay-mark.svg` и `logo-pay-wordmark.svg` обновлены из design system
+
+### Адаптивная вёрстка
+- **Navbar**: ≤1080px скрывает поиск, ≤768px — hamburger + выдвижное мобильное меню (scrim, анимация slideDown, блокировка scroll)
+- **Hero (главная)**: переведён в CSS Modules с тремя брейкпоинтами (860 / 560 / 420px); статы адаптируются: колонка → строка → скрыты
+- **Каталог сервисов**: карточки переделаны в стиль reorder (лого 40px + имя + категория + CTA "Browse"); `margin-top: auto` на кнопке — выравнивание в сетке
+
+### UX улучшения
+- **Steam login**: debounce-проверка 600мс при вводе — не нужно кликать вне поля; onBlur как немедленный фоллбэк
+- **Заголовки вкладок**: все страницы переведены через `generateMetadata` + `getTranslations` (были хардкоды RU/EN)
+
+### Страница /help
+- FAQ (7 вопросов) через нативный `<details>/<summary>` — без JS
+- Contact card → mailto:info@fullfocusclub.ru
+- Полный i18n RU/EN, адаптив ≤600px
+
+### i18n
+- Добавлены namespace `help` (7 FAQ + контакты)
+- `groups.browse` — кнопка в карточках сервисов
+- `topup.pageTitle` — отдельный заголовок вкладки для /top-up
+- `order.pageTitle` — заголовок вкладки для /orders/[id]
+
 ## [1.2.1] — 2026-05-18
 
 ### Деплой на VPS

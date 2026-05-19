@@ -477,6 +477,11 @@ export function OrderSuccess({ order }: { order: Order }) {
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', flexShrink: 0 }}><path d="m9 6 6 6-6 6"/></svg>
             </a>
           </section>
+
+          <p className={s.legal}>
+            {t('legal')}{' '}
+            <a href="mailto:info@fullfocusclub.ru" className={s.legalLink}>{t('contactSupport')}</a>.
+          </p>
         </div>
       </div>
     </div>

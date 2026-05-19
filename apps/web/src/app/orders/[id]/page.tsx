@@ -1,7 +1,11 @@
+import { getTranslations } from 'next-intl/server'
 import { NavbarServer as Navbar } from '@/components/layout/NavbarServer'
 import { OrderStatus } from './OrderStatus'
 
-export const metadata = { title: 'Order — Full Focus Pay' }
+export async function generateMetadata() {
+  const t = await getTranslations('order')
+  return { title: `${t('pageTitle')} — Full Focus Pay` }
+}
 
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params

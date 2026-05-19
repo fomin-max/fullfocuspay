@@ -33,9 +33,17 @@ const audiowide = localFont({
   display: 'swap',
 })
 
-export const metadata: Metadata = {
-  title: 'Full Focus Pay — пополнение зарубежных сервисов',
-  description: 'Быстрое пополнение Steam, Discord, ChatGPT и других сервисов через СБП. Доставка за 60 секунд.',
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale()
+  const ru = locale === 'ru'
+  return {
+    title: ru
+      ? 'Full Focus Pay — пополнение зарубежных сервисов'
+      : 'Full Focus Pay — top up digital services',
+    description: ru
+      ? 'Быстрое пополнение Steam, Discord, ChatGPT и других сервисов через СБП. Доставка за 60 секунд.'
+      : 'Fast top-up for Steam, Discord, ChatGPT and more. Delivery in 60 seconds.',
+  }
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

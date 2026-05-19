@@ -124,13 +124,18 @@ export function GroupsGrid({ groups, initialQuery = '' }: { groups: Group[]; ini
 }
 
 function GroupCard({ group }: { group: Group }) {
+  const t = useTranslations('groups')
   const localIcon = SERVICE_ICONS[group.group]
   const [loaded, setLoaded] = useState(false)
 
+  const sub = group.category === 'games'
+    ? t('games')
+    : group.category === 'business'
+      ? t('business')
+      : null
+
   return (
     <Link href={`/services/${encodeURIComponent(group.group)}`} className={s.card}>
-      <div className={s.cardGlow} />
-
       <div className={`${s.iconWrap} ${loaded ? s.iconWrapLoaded : ''}`}>
         {localIcon || group.icon ? (
           <Image
@@ -147,12 +152,16 @@ function GroupCard({ group }: { group: Group }) {
         )}
       </div>
 
-      <span className={s.cardName}>{group.group}</span>
+      <span className={s.cardMain}>
+        <span className={s.cardName}>{group.group}</span>
+        {sub && <span className={s.cardSub}>{sub}</span>}
+      </span>
 
-      <span className={s.cardArrow}>
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <span className={s.cardCta}>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M5 12h14M12 5l7 7-7 7"/>
         </svg>
+        {t('browse')}
       </span>
     </Link>
   )

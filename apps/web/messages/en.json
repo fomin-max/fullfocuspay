@@ -35,7 +35,8 @@
     "business": "Business",
     "count": "{count} services",
     "searchPlaceholder": "Search service...",
-    "noResults": "Nothing found for «{query}»"
+    "noResults": "Nothing found for «{query}»",
+    "browse": "Browse"
   },
   "products": {
     "types": {
@@ -169,7 +170,7 @@
     "copiedId": "Copied!",
     "issuedBy": "Issued by Full Focus Pay · {date}",
     "anythingWrong": "Anything not right?",
-    "supportSub": "We reply in <4 min, 24/7.",
+    "supportSub": "Reply in <4 min, 24/7.",
     "contact": "Contact",
     "keepGoing": "keep going",
     "topUpAnother": "Top up another service",
@@ -192,9 +193,12 @@
     "processedSteam": "{amount} {currency} sent to Steam",
     "processedVoucher": "{name} fulfilled",
     "verified": "verified",
-    "region": "{currency} region"
+    "region": "{currency} region",
+    "legal": "Save this receipt for your records. Refunds for delivered Steam top-ups are subject to Steam policy. Questions?",
+    "contactSupport": "Contact support"
   },
   "order": {
+    "pageTitle": "Order",
     "waitingTitle": "Waiting for payment",
     "waitingHint": "Open your banking app and confirm the FPS payment. This page updates automatically.",
     "waitingStatus": "Waiting for bank confirmation…",
@@ -214,6 +218,7 @@
   },
   "topup": {
     "title": "Steam Wallet",
+    "pageTitle": "Steam Top-Up",
     "subtitle": "Instant top-up via FPS or card",
     "loginLabel": "Steam login",
     "loginPlaceholder": "Enter your Steam login",
@@ -260,6 +265,45 @@
     "errorSend": "Failed to send code. Please check your email.",
     "errorCode": "Invalid or expired code. Please try again.",
     "errorGeneric": "Something went wrong. Please try again."
+  },
+  "help": {
+    "pageTitle": "Help",
+    "title": "Help & support",
+    "subtitle": "Answers to common questions and ways to reach us",
+    "contactTitle": "Contact support",
+    "contactSub": "We reply within 4 minutes, 24/7",
+    "contactBtn": "Send an email",
+    "faqTitle": "FAQ",
+    "faqs": [
+      {
+        "q": "How long does a top-up take?",
+        "a": "Usually funds arrive within 60 seconds after FPS payment confirmation. In rare cases Steam may delay the credit by up to 5 minutes."
+      },
+      {
+        "q": "What payment methods are available?",
+        "a": "Currently we support FPS (Faster Payments System) — an instant transfer from any Russian bank with no fees. Card payment is coming soon."
+      },
+      {
+        "q": "Is it safe to provide my Steam login?",
+        "a": "Yes. We only ask for your public Steam login (not your password or card details) solely to credit the right account."
+      },
+      {
+        "q": "What if money was charged but the top-up never arrived?",
+        "a": "Email us at info@fullfocusclub.ru with subject 'Top-up not received' and include your order ID. We'll sort it out within 30 minutes."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds are possible if the order was not fulfilled. For completed Steam top-ups, refunds are governed by Steam's policy. Write to us and we'll help."
+      },
+      {
+        "q": "Which services are supported?",
+        "a": "Steam, Discord Nitro, ChatGPT Plus, Spotify, Netflix, Xbox, PlayStation and many more. See the full list in the Services section."
+      },
+      {
+        "q": "Do I need to register?",
+        "a": "No. You can top up Steam without signing in. An account (email only) is only needed to store your order history."
+      }
+    ]
   },
   "lang": {
     "ru": "RU",
