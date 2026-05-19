@@ -8,7 +8,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   return (
     <div style={{ minHeight: '100vh', background: 'var(--pay-bg-0)' }}>
       <Navbar />
-      <main style={{ maxWidth: 640, margin: '0 auto', padding: '60px 40px 80px' }}>
+      <main style={{ maxWidth: 1040, margin: '0 auto', padding: '48px 24px 80px' }}>
         <OrderStatus orderId={id} />
       </main>
     </div>

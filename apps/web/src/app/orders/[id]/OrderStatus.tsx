@@ -2,13 +2,21 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useTranslations } from 'next-intl'
 import s from './OrderStatus.module.css'
+import { OrderSuccess } from './OrderSuccess'
 
 interface Order {
   id: string
   productName: string
+  productType: string
   status: string
   payUrl?: string
-  userAmount?: number
+  userAmount: number
+  amount: number
+  currency: string
+  paymentMethod: string
+  steamLogin?: string
+  createdAt: string
+  updatedAt: string
   resultKey?: string
   resultType?: string
   resultUrl?: string
@@ -85,6 +93,11 @@ export function OrderStatus({ orderId }: { orderId: string }) {
 
   const { status, productName, payUrl, userAmount, resultKey, resultUrl } = order
 
+  // Completed — full success screen
+  if (status === 'completed') {
+    return <OrderSuccess order={order} />
+  }
+
   // Waiting for payment
   if (status === 'awaiting_payment' || status === 'pending') {
     return (
@@ -118,7 +131,7 @@ export function OrderStatus({ orderId }: { orderId: string }) {
     )
   }
 
-  // Completed
+  // Completed (fallback — should be handled above)
   if (status === 'completed') {
     return (
       <div className={s.card}>
