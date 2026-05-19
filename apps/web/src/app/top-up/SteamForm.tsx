@@ -120,7 +120,7 @@ export function SteamForm() {
     setCustomAmt(v)
     setSelectedChip(null)
     const n = Number(v)
-    if (n >= 100 && n <= 50000) {
+    if (n >= 1 && n <= 50000) {
       setAmount(n)
       fetchRate(n, payType)
     } else {
@@ -310,13 +310,13 @@ export function SteamForm() {
               onChange={e => handleCustomAmt(e.target.value)}
               placeholder={t('customAmount')}
               type="number"
-              min="100"
+              min="1"
               max="50000"
               style={{
                 width: '100%',
                 height: 44,
                 background: 'rgba(242,242,247,0.04)',
-                border: `1px solid ${customAmt && Number(customAmt) < 100 ? 'rgba(255,80,80,0.4)' : customAmt && amount ? 'rgba(0,255,182,0.3)' : 'var(--pay-border-2)'}`,
+                border: `1px solid ${customAmt && Number(customAmt) < 1 ? 'rgba(255,80,80,0.4)' : customAmt && amount ? 'rgba(0,255,182,0.3)' : 'var(--pay-border-2)'}`,
                 borderRadius: 'var(--pay-radius-sm)',
                 padding: '0 16px',
                 color: 'var(--pay-fg-1)',
@@ -326,7 +326,7 @@ export function SteamForm() {
                 boxSizing: 'border-box',
               }}
             />
-            {customAmt && Number(customAmt) < 100 && (
+            {customAmt && Number(customAmt) < 1 && (
               <div style={{ marginTop: 6, fontSize: 12, color: '#ff5050' }}>
                 {t('minAmount')}
               </div>
