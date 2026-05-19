@@ -1,6 +1,51 @@
 /* ===================== PAGE ===================== */
 .page { display: flex; flex-direction: column; gap: 32px; }
 
+/* ===================== PAGE HEAD ===================== */
+.pageHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.crumb { display: flex; align-items: center; gap: 8px; }
+.crumbLink {
+  font-size: 13px; color: var(--pay-fg-3);
+  text-decoration: none;
+  transition: color var(--pay-duration-fast) var(--pay-ease);
+}
+.crumbLink:hover { color: var(--pay-fg-2); }
+.crumbSep    { font-size: 13px; color: var(--pay-fg-4); }
+.crumbCurrent{ font-size: 13px; color: var(--pay-fg-2); font-family: var(--pay-font-mono); }
+
+.steps {
+  list-style: none; margin: 0; padding: 4px;
+  display: flex; gap: 4px;
+  background: var(--pay-bg-1);
+  border: 1px solid var(--pay-border-1);
+  border-radius: var(--pay-radius-full);
+}
+.step {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 28px; padding: 0 14px 0 6px;
+  border-radius: var(--pay-radius-full);
+  font-size: 12px; font-weight: 600;
+  color: var(--pay-fg-3);
+  font-family: var(--pay-font-sans);
+}
+.stepDot {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--pay-surface-1);
+  color: var(--pay-fg-3);
+  display: grid; place-items: center;
+  font-size: 10px; font-weight: 600; flex-shrink: 0;
+}
+.stepDone { color: var(--pay-fg-2); }
+.stepDone .stepDot { background: var(--pay-success-subtle); color: var(--pay-success-fg); }
+.stepActive { color: var(--pay-fg-1); background: var(--pay-surface-2); }
+.stepActive .stepDot { background: var(--pay-success); color: #080223; }
+
 /* ===================== HERO ===================== */
 .hero {
   position: relative;
@@ -181,7 +226,11 @@
   text-transform: uppercase;
 }
 .receiptArrow { color: var(--pay-success); flex-shrink: 0; }
-.receiptHandle { font-family: var(--pay-font-mono); font-size: 14px; font-weight: 600; color: var(--pay-fg-1); }
+.receiptHandle {
+  font-family: var(--pay-font-mono); font-size: 14px; font-weight: 600; color: var(--pay-fg-1);
+  text-decoration: none; display: block;
+}
+a.receiptHandle:hover { color: var(--pay-fg-2); text-decoration: underline; }
 .receiptSub    { font-size: 11px; color: var(--pay-fg-3); margin-top: 2px; }
 
 .receiptCredit { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
@@ -266,26 +315,26 @@
 /* ===================== ACTIONS ===================== */
 .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .btnPrimary {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: 44px; padding: 0 20px;
   border-radius: var(--pay-radius-sm);
   background: var(--pay-brand);
   color: var(--pay-fg-1);
   font-family: var(--pay-font-sans);
-  font-size: 14px; font-weight: 600;
+  font-size: 14px; font-weight: 600; line-height: 1;
   text-decoration: none;
   transition: background var(--pay-duration-fast) var(--pay-ease), transform var(--pay-duration-fast) var(--pay-ease);
   box-shadow: 0 0 0 1px var(--pay-brand-press) inset, 0 6px 20px rgba(102,50,250,0.3);
 }
 .btnPrimary:hover { background: var(--pay-brand-hover); transform: translateY(-1px); }
 .btnGhost {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: 44px; padding: 0 20px;
   border-radius: var(--pay-radius-sm);
   background: rgba(242,242,247,0.04);
   color: var(--pay-fg-1);
   font-family: var(--pay-font-sans);
-  font-size: 14px; font-weight: 600;
+  font-size: 14px; font-weight: 600; line-height: 1;
   text-decoration: none;
   border: 1px solid var(--pay-border-2);
   transition: background var(--pay-duration-fast) var(--pay-ease), border-color var(--pay-duration-fast) var(--pay-ease);
@@ -353,8 +402,9 @@
 .txMono  { font-family: var(--pay-font-mono); font-size: 12.5px; }
 .txSvc   { display: flex; align-items: center; gap: 10px; }
 .txSvcLogo { width: 32px; height: 32px; border-radius: var(--pay-radius-sm); overflow: hidden; border: 1px solid var(--pay-border-2); }
-.txSvcName { font-size: 13px; font-weight: 700; color: var(--pay-fg-1); }
-.txSvcSub  { font-size: 11px; color: var(--pay-fg-3); font-family: var(--pay-font-mono); margin-top: 1px; }
+.txSvcMeta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.txSvcName { font-size: 13px; font-weight: 700; color: var(--pay-fg-1); display: block; }
+.txSvcSub  { font-size: 11px; color: var(--pay-fg-3); font-family: var(--pay-font-mono); display: block; }
 .methodRow { display: inline-flex; align-items: center; gap: 6px; color: var(--pay-fg-1); font-weight: 500; }
 
 /* ===================== TIMELINE ===================== */
@@ -401,6 +451,43 @@
 .tlTitle { font-size: 13px; font-weight: 700; color: var(--pay-fg-1); }
 .tlStepActive .tlTitle { color: var(--pay-success-fg); }
 .tlSub   { font-size: 11.5px; color: var(--pay-fg-3); margin-top: 2px; font-family: var(--pay-font-mono); }
+
+/* ===================== CARD LINK ===================== */
+.cardLink {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; font-weight: 600; color: var(--pay-fg-3);
+  text-decoration: none;
+  transition: color var(--pay-duration-fast) var(--pay-ease);
+  white-space: nowrap;
+}
+.cardLink:hover { color: var(--pay-fg-2); }
+
+/* ===================== REORDER ===================== */
+.reorderGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.reorder {
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: 10px; padding: 12px;
+  background: var(--pay-bg-1);
+  border: 1px solid var(--pay-border-1);
+  border-radius: var(--pay-radius-md);
+  text-decoration: none;
+  transition: all var(--pay-duration-fast) var(--pay-ease);
+}
+.reorder:hover { background: var(--pay-surface-2); border-color: var(--pay-border-3); transform: translateY(-1px); }
+.reorderLogo { width: 40px; height: 40px; border-radius: var(--pay-radius-sm); overflow: hidden; border: 1px solid var(--pay-border-2); }
+.reorderMain { display: flex; flex-direction: column; gap: 2px; min-width: 0; width: 100%; }
+.reorderName { font-size: 12px; font-weight: 700; color: var(--pay-fg-1); }
+.reorderSub  { font-size: 11px; color: var(--pay-fg-3); font-family: var(--pay-font-mono); }
+.reorderCta {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 26px; padding: 0 9px;
+  border-radius: var(--pay-radius-sm);
+  background: var(--pay-brand-subtle);
+  border: 1px solid var(--pay-brand-ring);
+  color: var(--pay-fg-1);
+  font-size: 11px; font-weight: 600;
+}
+.reorder:hover .reorderCta { background: var(--pay-brand); }
 
 /* ===================== RECEIPT CARD ===================== */
 .summaryItem { display: flex; align-items: center; gap: 12px; }
