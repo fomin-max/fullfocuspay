@@ -1,7 +1,6 @@
 'use client'
 
 import { Suspense, useEffect, useState } from 'react'
-import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import s from './StipayWelcomeModal.module.css'
 
@@ -18,14 +17,14 @@ function CheckSmall() {
 
 function StipayWelcomeModalInner() {
   const t = useTranslations('stipayModal')
-  const searchParams = useSearchParams()
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    if (searchParams.get('from') !== 'stipay') return
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('from') !== 'stipay') return
     if (sessionStorage.getItem(STORAGE_KEY)) return
     setVisible(true)
-  }, [searchParams])
+  }, [])
 
   function close() {
     sessionStorage.setItem(STORAGE_KEY, '1')
