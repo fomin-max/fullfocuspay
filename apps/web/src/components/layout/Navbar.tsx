@@ -36,7 +36,6 @@ export function Navbar({ user }: { user?: AuthUser | null }) {
 
   const NAV_LINKS = [
     { href: '/', label: t('dashboard') },
-    { href: '/top-up', label: t('topup') },
     { href: '/services', label: t('services') },
     { href: '/orders', label: t('orders') },
     { href: '/help', label: t('help') },

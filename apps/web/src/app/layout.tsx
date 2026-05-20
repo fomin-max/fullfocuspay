@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getLocale } from 'next-intl/server'
+import { StipayWelcomeModal } from '@/components/StipayWelcomeModal'
 import './globals.css'
 
 const grandisExtended = localFont({
@@ -58,6 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <NextIntlClientProvider messages={messages}>
           {children}
+          <StipayWelcomeModal />
         </NextIntlClientProvider>
       </body>
     </html>
