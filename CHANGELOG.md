@@ -1,5 +1,33 @@
 # Changelog
 
+## [1.4.0] — 2026-05-20
+
+### Design system — главная страница
+- **Stats trust bar**: плоская сетка 4 колонки → 5-колонный trust bar: левая ячейка "FULFILLED · 350+" + 4 ячейки с иконками (services, delivery+sparkline, success rate, avg top-up). Радиальный violet bloom слева, зелёная иконка shield для success rate
+- **Promo code redesign**: кнопка-триггер с ticket-иконкой и анимированным шевроном → collapsible expand с `data-open`/`max-height` анимацией. Applied state — зелёный баннер с code-пиллом и кнопкой удаления
+- **Stipay modal redesign**: brand bridge (dim "S" → dashed arrow → FFP mark), eyebrow с pulse-dot "С возвращением", 3 перка с green check icons, dashed промо-баннер STIPAY10 −10%
+
+### Промокоды — новая система
+- Схема Prisma: модель `PromoCode` (code, discountPct, maxUses, usedCount, expiresAt, active) + поля `promoCode`/`discountAmount` в `Order`
+- `POST /api/orders/steam/promo` — валидация кода + проверка per-Steam-login uniqueness
+- Скидка считается от комиссии (не от полной суммы) — Steam получает полный netAmount
+- Защита от абуза: ограничение по `steamLogin` в БД (не по email/IP — Steam логин нельзя создать заново)
+- Seeded: `STIPAY10` — 10% от комиссии, max 500 использований, expires 2026-09-01
+
+### UX / валидация
+- Steam login input: фильтрация → только `[A-Za-z0-9_\-]`, `spellCheck=false`
+- Promo input: фильтрация → только `[A-Za-z0-9]`, uppercase, `spellCheck=false`
+- Promo trigger задизейблен пока не верифицирован аккаунт И не выбрана сумма; `title` подсказывает причину
+- `onBlur` на Steam input не перезапускает проверку если `verifyState === 'found'`
+- Смена суммы после применённого промокода → автосброс промо
+- Убрано тройное дублирование: статус-строка "Аккаунт найден" удалена (осталось: зелёная рамка + кнопка "Найден ✓")
+- Спиннер только в кнопке верификации (убран из иконки поля)
+- Реальный логотип FFP (`/assets/logo-pay-mark.svg`) в Stipay modal вместо placeholder
+
+### i18n
+- Новые ключи: `statsLive`, `statsLiveSub`, `promoHintAccount`, `promoHintAmount`, `promoUsedOnAccount`
+- Обновлён `stipayModal`: `perk1/2/3`, `promoLabel`, `cta`, `dismiss`, `badge`
+
 ## [1.3.0] — 2026-05-19
 
 ### Лого и брендинг

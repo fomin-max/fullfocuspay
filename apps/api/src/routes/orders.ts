@@ -56,6 +56,43 @@ export async function orderRoutes(app: FastifyInstance) {
     return { result: orders }
   })
 
+  // Validate promo code — also checks per-steamLogin uniqueness if provided
+  app.post('/orders/steam/promo', async (req: any, reply: any) => {
+    try {
+      const { code, steamLogin } = req.body as { code: string; steamLogin?: string }
+      if (!code) return reply.code(400).send({ error: { message: 'code required', code: 400 } })
+
+      const promo = await prisma.promoCode.findUnique({ where: { code: code.toUpperCase() } })
+
+      if (!promo || !promo.active) {
+        return reply.code(400).send({ error: { message: 'Invalid or expired code', code: 'PROMO_INVALID' } })
+      }
+      if (promo.expiresAt && promo.expiresAt < new Date()) {
+        return reply.code(400).send({ error: { message: 'Invalid or expired code', code: 'PROMO_INVALID' } })
+      }
+      if (promo.maxUses !== null && promo.usedCount >= promo.maxUses) {
+        return reply.code(400).send({ error: { message: 'Promo code limit reached', code: 'PROMO_INVALID' } })
+      }
+
+      if (steamLogin) {
+        const alreadyUsed = await prisma.order.count({
+          where: {
+            steamLogin: steamLogin.toLowerCase().trim(),
+            promoCode: promo.code,
+            status: { notIn: ['failed', 'expired'] },
+          },
+        })
+        if (alreadyUsed > 0) {
+          return reply.code(400).send({ error: { message: 'Already used on this account', code: 'PROMO_USED_STEAM' } })
+        }
+      }
+
+      return { result: { discount: promo.discountPct } }
+    } catch (e: any) {
+      return reply.code(500).send({ error: { message: e.message, code: 500 } })
+    }
+  })
+
   // Steam: check account (old direct top-up flow)
   app.post('/orders/steam/check', async (req: any, reply: any) => {
     try {
@@ -89,19 +126,52 @@ export async function orderRoutes(app: FastifyInstance) {
   // Steam direct top-up: create order & pay
   app.post('/orders/steam', async (req: any, reply: any) => {
     try {
-      const { steamLogin, netAmount, transactionId, currency, payType = 'sbp' } = req.body as {
+      const { steamLogin, netAmount, transactionId, currency, payType = 'sbp', promoCode } = req.body as {
         steamLogin: string
         netAmount: number
         transactionId: string
         currency: string
         payType?: 'sbp' | 'card'
+        promoCode?: string
       }
 
       if (!steamLogin || !netAmount || !transactionId) {
         return reply.code(400).send({ error: { message: 'steamLogin, netAmount, transactionId required', code: 400 } })
       }
 
+      // Resolve promo — validate and check per-steamLogin uniqueness
+      let resolvedPromo: { code: string; discountPct: number } | null = null
+      if (promoCode) {
+        const promo = await prisma.promoCode.findUnique({ where: { code: promoCode.toUpperCase() } })
+        const isValid =
+          promo &&
+          promo.active &&
+          (!promo.expiresAt || promo.expiresAt > new Date()) &&
+          (promo.maxUses === null || promo.usedCount < promo.maxUses)
+
+        if (isValid) {
+          const alreadyUsed = await prisma.order.count({
+            where: {
+              steamLogin: steamLogin.toLowerCase().trim(),
+              promoCode: promo!.code,
+              status: { notIn: ['failed', 'expired'] },
+            },
+          })
+          if (alreadyUsed === 0) {
+            resolvedPromo = { code: promo!.code, discountPct: promo!.discountPct }
+          }
+          // silently ignore if already used — don't error, just don't apply
+        }
+      }
+
+      // Calculate full amount first, then discount from fee only
       const amount = fp.calculateSteamAmount(netAmount, payType)
+      const fee = amount - netAmount
+      const discountAmount = resolvedPromo
+        ? Math.round(fee * resolvedPromo.discountPct / 100)
+        : 0
+      // chargeAmount = what the user actually pays; netAmount to Steam stays unchanged
+      const chargeAmount = amount - discountAmount
       const userId = await getUserId(req)
 
       const order = await prisma.order.create({
@@ -110,19 +180,28 @@ export async function orderRoutes(app: FastifyInstance) {
           productName: 'Steam Wallet',
           productType: 'STEAM',
           userAmount: netAmount,
-          amount,
+          amount: chargeAmount,
           currency: currency || 'RUB',
           paymentMethod: payType,
           status: 'pending',
-          steamLogin,
+          steamLogin: steamLogin.toLowerCase().trim(),
+          ...(resolvedPromo ? { promoCode: resolvedPromo.code, discountAmount } : {}),
           ...(userId ? { userId } : {}),
         },
       })
 
+      // Increment global use counter
+      if (resolvedPromo) {
+        await prisma.promoCode.update({
+          where: { code: resolvedPromo.code },
+          data: { usedCount: { increment: 1 } },
+        })
+      }
+
       const pay = await fp.steamPay({
         steamUsername: steamLogin,
         netAmount,
-        amount,
+        amount: chargeAmount,
         currency: (currency || 'RUB').toUpperCase(),
         transactionId,
         successUrl: SUCCESS_URL(order.id),

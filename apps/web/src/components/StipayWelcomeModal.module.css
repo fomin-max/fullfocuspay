@@ -1,0 +1,284 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8,2,35,0.60);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.2s var(--pay-ease);
+}
+
+.modal {
+  position: relative;
+  background: var(--pay-bg-1);
+  border: 1px solid var(--pay-border-3);
+  border-radius: var(--pay-radius-xl);
+  padding: 28px;
+  max-width: 480px;
+  width: 100%;
+  animation: slideUp 0.25s var(--pay-ease);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(102,50,250,0.20);
+  overflow: hidden;
+}
+
+.modal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 60% at 50% 0%, rgba(102,50,250,0.35) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.modal > * { position: relative; }
+
+.closeBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(242,242,247,0.06);
+  border: 1px solid var(--pay-border-1);
+  border-radius: 8px;
+  color: var(--pay-fg-3);
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: background 120ms, color 120ms;
+}
+.closeBtn:hover {
+  background: rgba(242,242,247,0.12);
+  color: var(--pay-fg-1);
+}
+
+/* Brand bridge */
+.bridge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.bridgeBrand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.bridgeMarkOld {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2A1B5A, #14082F);
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.6;
+}
+
+.bridgeS {
+  font-family: var(--pay-font-sans);
+  font-size: 24px;
+  font-weight: 700;
+  color: rgba(242,242,247,0.45);
+}
+
+.bridgeMarkNew {
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--pay-brand-press), 0 12px 30px rgba(102,50,250,0.45);
+}
+
+.bridgeName {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pay-fg-3);
+  white-space: nowrap;
+}
+
+.bridgeArrow {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 18px;
+}
+
+/* Eyebrow */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pay-fg-3);
+  margin-bottom: 10px;
+}
+
+.pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pay-success);
+  flex-shrink: 0;
+  animation: pulse-dot 1.8s ease infinite;
+}
+
+.title {
+  font-family: var(--pay-font-sans);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pay-fg-1);
+  margin: 0 0 8px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.body {
+  font-size: 13.5px;
+  color: var(--pay-fg-2);
+  line-height: 1.55;
+  margin: 0 0 18px;
+}
+
+/* Perks */
+.perks {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.perk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.perkIco {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--pay-success-subtle);
+  border: 1px solid rgba(0,255,182,0.22);
+  color: var(--pay-success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.perkText {
+  font-size: 13px;
+  color: var(--pay-fg-2);
+}
+
+/* Promo banner */
+.promoBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, rgba(0,255,182,0.10), rgba(102,50,250,0.12));
+  border: 1px dashed rgba(0,255,182,0.40);
+  border-radius: var(--pay-radius-md);
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.promoBannerLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.promoLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pay-fg-3);
+}
+
+.promoCode {
+  font-family: var(--pay-font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--pay-success);
+  background: rgba(0,255,182,0.10);
+  border: 1px solid rgba(0,255,182,0.22);
+  border-radius: 4px;
+  padding: 2px 8px;
+  letter-spacing: 0.08em;
+}
+
+.promoNote {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pay-success);
+  flex-shrink: 0;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btnPrimary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  background: var(--pay-brand);
+  color: var(--pay-fg-1);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--pay-font-sans);
+  border-radius: var(--pay-radius-sm);
+  text-decoration: none;
+  transition: background 120ms var(--pay-ease);
+}
+.btnPrimary:hover { background: var(--pay-brand-hover); }
+
+.btnGhost {
+  background: transparent;
+  border: none;
+  color: var(--pay-fg-3);
+  font-size: 12.5px;
+  font-family: var(--pay-font-sans);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: color 120ms;
+  text-align: center;
+}
+.btnGhost:hover { color: var(--pay-fg-2); }
+
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to   { opacity: 1 }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px) }
+  to   { opacity: 1; transform: translateY(0) }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1) }
+  50%       { opacity: 0.5; transform: scale(0.8) }
+}
