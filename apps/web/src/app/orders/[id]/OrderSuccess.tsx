@@ -90,7 +90,6 @@ export function OrderSuccess({ order }: { order: Order }) {
   const sign = order.currency === 'RUB' ? '₽' : order.currency === 'USD' ? '$' : order.currency
   const isSteam = order.productType === 'STEAM'
   const method = order.paymentMethod === 'sbp' ? t('sbp') : t('card')
-  const feeRate = order.paymentMethod === 'sbp' ? '2.5%' : '3%'
 
   const title = isSteam
     ? t('titleSteam')
@@ -422,7 +421,7 @@ export function OrderSuccess({ order }: { order: Order }) {
                 <span className={s.summaryLineMono}>{sign}{whole}.{frac}</span>
               </div>
               <div className={s.summaryLine}>
-                <span>{t('processingFee', { rate: feeRate })}</span>
+                <span>{t('processingFee')}</span>
                 <span className={s.summaryLineMono}>{sign}{(order.amount - order.userAmount).toFixed(2)}</span>
               </div>
             </div>

@@ -228,7 +228,7 @@
     "orderDelivered": "Доставлено",
     "receipt": "Чек",
     "amount": "Сумма",
-    "processingFee": "Комиссия · {rate}",
+    "processingFee": "Комиссия за обработку",
     "paid": "Оплачено",
     "copyId": "Копировать",
     "copiedId": "Скопировано!",

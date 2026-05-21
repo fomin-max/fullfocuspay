@@ -228,7 +228,7 @@
     "orderDelivered": "Delivered",
     "receipt": "Receipt",
     "amount": "Amount",
-    "processingFee": "Processing fee · {rate}",
+    "processingFee": "Processing fee",
     "paid": "Paid",
     "copyId": "Copy ID",
     "copiedId": "Copied!",
