@@ -27,6 +27,7 @@
     "subAuth": "Быстрое пополнение ниже — без лишних шагов.",
     "statsServices": "сервисов",
     "statsDelivery": "доставка",
+    "statsInstant": "мгновенно",
     "statsSuccess": "успешных · 30д",
     "statsAvgOrder": "ср. пополнение",
     "statsLive": "ВЫПОЛНЕНО",
@@ -326,6 +327,7 @@
     "confirm": "Войти",
     "verifying": "Проверяем…",
     "changeEmail": "Изменить email",
+    "errorEmail": "Введите корректный email адрес.",
     "errorSend": "Не удалось отправить код. Проверьте email.",
     "errorCode": "Неверный или истёкший код. Попробуйте снова.",
     "errorGeneric": "Что-то пошло не так. Попробуйте снова."

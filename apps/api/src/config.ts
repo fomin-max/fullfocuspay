@@ -21,6 +21,12 @@ export const config = {
     ourPercentSbp: Number(process.env.OUR_PERCENT_SBP) || 2.5,
     ourPercentCard: Number(process.env.OUR_PERCENT_CARD) || 3,
   },
-  resendApiKey: process.env.RESEND_API_KEY || '',
-  resendFrom: process.env.RESEND_FROM || 'Full Focus Pay <noreply@fullfocuspay.ru>',
+  smtp: {
+    host: process.env.SMTP_HOST || 'smtp.yandex.ru',
+    port: Number(process.env.SMTP_PORT) || 465,
+    secure: process.env.SMTP_SECURE !== 'false',
+    user: process.env.SMTP_USER || '',
+    pass: process.env.SMTP_PASS || '',
+    from: process.env.SMTP_FROM || 'Full Focus Pay <noreply@fullfocuspay.ru>',
+  },
 }

@@ -27,6 +27,7 @@
     "subAuth": "Pick up where you left off — Steam top-up below.",
     "statsServices": "services",
     "statsDelivery": "delivery",
+    "statsInstant": "instant",
     "statsSuccess": "success rate · 30d",
     "statsAvgOrder": "avg. top-up",
     "statsLive": "FULFILLED",
@@ -326,6 +327,7 @@
     "confirm": "Sign in",
     "verifying": "Verifying…",
     "changeEmail": "Change email",
+    "errorEmail": "Please enter a valid email address.",
     "errorSend": "Failed to send code. Please check your email.",
     "errorCode": "Invalid or expired code. Please try again.",
     "errorGeneric": "Something went wrong. Please try again."

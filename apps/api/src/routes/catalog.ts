@@ -1,5 +1,8 @@
 import type { FastifyInstance } from 'fastify'
 import * as fp from '../services/foreignpay.js'
+import { prisma } from '../lib/prisma.js'
+
+const ORDERS_BASE = 418
 
 export async function catalogRoutes(app: FastifyInstance) {
   app.get('/groups', async (req: any, reply: any) => {
@@ -35,6 +38,15 @@ export async function catalogRoutes(app: FastifyInstance) {
       const { type } = req.query as { type: string }
       const product = await fp.getProduct(type, id)
       return { result: product }
+    } catch (e: any) {
+      return reply.code(500).send({ error: { message: e.message, code: 500 } })
+    }
+  })
+
+  app.get('/stats', async (_req: any, reply: any) => {
+    try {
+      const completed = await prisma.order.count({ where: { status: 'completed' } })
+      return { result: { ordersCompleted: ORDERS_BASE + completed } }
     } catch (e: any) {
       return reply.code(500).send({ error: { message: e.message, code: 500 } })
     }

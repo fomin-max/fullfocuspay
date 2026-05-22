@@ -6,11 +6,11 @@ import { SteamQuickPay } from '@/components/home/SteamQuickPay'
 import { getUser } from '@/lib/auth'
 import s from './Home.module.css'
 
+const API = process.env.API_URL || 'http://localhost:3001'
+
 async function getGroups() {
   try {
-    const res = await fetch(`${process.env.API_URL || 'http://localhost:3001'}/api/groups`, {
-      next: { revalidate: 300 },
-    })
+    const res = await fetch(`${API}/api/groups`, { next: { revalidate: 300 } })
     if (!res.ok) return []
     const data = await res.json()
     return data.result ?? []
@@ -19,8 +19,19 @@ async function getGroups() {
   }
 }
 
+async function getStats() {
+  try {
+    const res = await fetch(`${API}/api/stats`, { next: { revalidate: 60 } })
+    if (!res.ok) return null
+    const data = await res.json()
+    return data.result ?? null
+  } catch {
+    return null
+  }
+}
+
 export default async function HomePage() {
-  const [groups, user, t] = await Promise.all([getGroups(), getUser(), getTranslations('home')])
+  const [groups, user, t, stats] = await Promise.all([getGroups(), getUser(), getTranslations('home'), getStats()])
   const count = groups.length > 0 ? groups.length : 100
   const displayName = user?.name || user?.email?.split('@')[0] || null
 
@@ -65,7 +76,7 @@ export default async function HomePage() {
           {/* Fulfilled cell */}
           <div className={s.statLive}>
             <span className={s.statLiveL}>{t('statsLive')}</span>
-            <span className={s.statLiveN}>419+</span>
+            <span className={s.statLiveN}>{stats?.ordersCompleted ?? 420}+</span>
             <span className={s.statLiveSub}>{t('statsLiveSub')}</span>
           </div>
 
@@ -92,7 +103,7 @@ export default async function HomePage() {
             </div>
             <span className={s.statL}>{t('statsDelivery')}</span>
             <div className={s.statRow}>
-              <span className={s.statN}>instant</span>
+              <span className={s.statN}>{t('statsInstant')}</span>
             </div>
           </div>
 

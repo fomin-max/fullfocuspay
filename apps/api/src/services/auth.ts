@@ -10,14 +10,19 @@ export function generateOtp(): string {
 }
 
 export async function sendOtp(email: string, code: string): Promise<void> {
-  if (!config.resendApiKey) {
+  if (!config.smtp.user || !config.smtp.pass) {
     console.log(`[DEV] OTP for ${email}: ${code}`)
     return
   }
-  const { Resend } = await import('resend')
-  const resend = new Resend(config.resendApiKey)
-  await resend.emails.send({
-    from: config.resendFrom,
+  const nodemailer = await import('nodemailer')
+  const transporter = nodemailer.createTransport({
+    host: config.smtp.host,
+    port: config.smtp.port,
+    secure: config.smtp.secure,
+    auth: { user: config.smtp.user, pass: config.smtp.pass },
+  })
+  await transporter.sendMail({
+    from: config.smtp.from,
     to: email,
     subject: `Ваш код входа: ${code}`,
     html: `

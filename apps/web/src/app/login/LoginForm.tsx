@@ -25,8 +25,19 @@ export function LoginForm() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
+  const isValidEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
+
+  function handleEmailChange(v: string) {
+    // strip Cyrillic and any non-ASCII chars that can't appear in emails
+    setEmail(v.replace(/[^\x00-\x7F]/g, ''))
+  }
+
   async function handleSendOtp(e: React.FormEvent) {
     e.preventDefault()
+    if (!isValidEmail(email)) {
+      setError(t('errorEmail'))
+      return
+    }
     setError('')
     setLoading(true)
     try {
@@ -135,7 +146,7 @@ export function LoginForm() {
               <input
                 type="email"
                 value={email}
-                onChange={e => setEmail(e.target.value)}
+                onChange={e => handleEmailChange(e.target.value)}
                 placeholder={t('emailPlaceholder')}
                 autoFocus
                 required
@@ -143,7 +154,7 @@ export function LoginForm() {
               />
             </div>
             {error && <p style={{ margin: 0, fontSize: 13, color: '#ff5050' }}>{error}</p>}
-            <button type="submit" disabled={!email || loading} style={btnStyle(!!email && !loading)}>
+            <button type="submit" disabled={!isValidEmail(email) || loading} style={btnStyle(isValidEmail(email) && !loading)}>
               {loading ? <Spinner /> : null}
               {loading ? t('sending') : t('sendCode')}
             </button>
@@ -161,8 +172,8 @@ export function LoginForm() {
               }}>
                 {t('codeLabel')}
               </label>
-              <p style={{ margin: '0 0 12px', fontSize: 14, color: 'var(--pay-fg-3)' }}>
-                {t('codeSentTo')} <strong style={{ color: 'var(--pay-fg-1)' }}>{email}</strong>
+              <p style={{ margin: '0 0 12px', fontSize: 14, color: 'var(--pay-fg-3)', wordBreak: 'break-all' }}>
+                {t('codeSentTo')}{' '}<strong style={{ color: 'var(--pay-fg-1)' }}>{email}</strong>
               </p>
               <input
                 type="text"

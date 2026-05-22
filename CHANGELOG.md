@@ -1,5 +1,33 @@
 # Changelog
 
+## [1.6.0] — 2026-05-22
+
+### Email — замена Resend на Yandex SMTP
+- Resend отказал по соображениям безопасности — мигрировали на nodemailer + Yandex SMTP
+- `apps/api/src/services/auth.ts`: `sendOtp` переписан с `resend` на `nodemailer.createTransport`
+- `apps/api/src/config.ts`: удалены `resendApiKey`/`resendFrom`, добавлен блок `smtp` (host/port/secure/user/pass/from)
+- Новые env-переменные: `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`
+- Без `SMTP_USER`/`SMTP_PASS` — код пишется в консоль (`[DEV] OTP for ...`)
+
+### Login — валидация email
+- Кириллица и non-ASCII символы фильтруются при вводе (не попадают в поле)
+- Кнопка "Получить код" активна только при корректном формате email (`x@x.xx`)
+- Добавлена клиентская валидация перед отправкой с ошибкой `errorEmail`
+- Новые ключи в `ru.json`/`en.json`: `login.errorEmail`
+
+### Login — фикс вёрстки мобайл
+- Длинный email в шаге "Код отправлен на" — добавлен `wordBreak: 'break-all'`
+- Убраны избыточные отступы на странице логина (`paddingBottom: 80` → `0`, `padding: 60px` → `40px`)
+
+### Главная — динамический счётчик заказов
+- Новый эндпоинт `GET /api/stats` → `{ ordersCompleted: 418 + COUNT(status=completed) }`
+- Главная страница получает счётчик динамически (revalidate: 60s), fallback = 420
+- Хардкод `419+` заменён на `{stats?.ordersCompleted ?? 420}+`
+
+### i18n — фиксы
+- `home.statsInstant` — перевод "мгновенно" / "instant" для delivery stat (вместо хардкода `instant`)
+- Breadcrumbs группы/сервисов переведены через `tn('services')`
+
 ## [1.5.0] — 2026-05-22
 
 ### Промокоды — исправление логики

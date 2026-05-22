@@ -21,9 +21,8 @@ export default async function LoginPage() {
       `,
       display: 'flex',
       alignItems: 'center',
-      paddingBottom: 80,
     }}>
-      <main style={{ width: '100%', padding: '60px 20px' }}>
+      <main style={{ width: '100%', padding: '40px 20px' }}>
         <LoginForm />
       </main>
     </div>
