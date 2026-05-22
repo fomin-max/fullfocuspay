@@ -63,18 +63,17 @@
 
 .heroGlow {
   position: absolute;
-  inset: -20% -10% auto auto;
-  width: 800px; height: 800px;
+  inset: 0;
   background:
-    radial-gradient(circle at 50% 50%, rgba(0,255,182,0.28) 0%, rgba(0,255,182,0) 45%),
-    radial-gradient(circle at 30% 70%, rgba(102,50,250,0.42) 0%, rgba(102,50,250,0) 55%);
+    radial-gradient(ellipse 80% 60% at 70% 20%, rgba(0,255,182,0.22) 0%, rgba(0,255,182,0) 60%),
+    radial-gradient(ellipse 70% 80% at 20% 80%, rgba(102,50,250,0.38) 0%, rgba(102,50,250,0) 60%);
   z-index: -2;
   pointer-events: none;
   animation: heroGlow 6s ease-in-out infinite alternate;
 }
 @keyframes heroGlow {
-  from { transform: translate(0,0) scale(1); opacity: 0.85; }
-  to   { transform: translate(-20px,10px) scale(1.04); opacity: 1; }
+  from { opacity: 0.85; }
+  to   { opacity: 1; }
 }
 
 .heroGrid {
@@ -168,7 +167,9 @@
   border-radius: 50%;
   background: var(--pay-success);
   animation: livePulse 1.8s ease infinite;
+  display: block;
   flex-shrink: 0;
+  align-self: center;
 }
 @keyframes livePulse {
   0%,100% { box-shadow: 0 0 0 0 rgba(0,255,182,0.5); }
@@ -477,7 +478,7 @@ a.receiptHandle:hover { color: var(--pay-fg-2); text-decoration: underline; }
 .reorderLogo { width: 40px; height: 40px; border-radius: var(--pay-radius-sm); overflow: hidden; border: 1px solid var(--pay-border-2); }
 .reorderMain { display: flex; flex-direction: column; gap: 2px; min-width: 0; width: 100%; }
 .reorderName { font-size: 12px; font-weight: 700; color: var(--pay-fg-1); }
-.reorderSub  { font-size: 11px; color: var(--pay-fg-3); font-family: var(--pay-font-mono); }
+.reorderSub  { font-size: 11px; color: var(--pay-fg-3); font-family: var(--pay-font-sans); }
 .reorderCta {
   display: inline-flex; align-items: center; gap: 5px;
   height: 26px; padding: 0 9px;
@@ -486,6 +487,7 @@ a.receiptHandle:hover { color: var(--pay-fg-2); text-decoration: underline; }
   border: 1px solid var(--pay-brand-ring);
   color: var(--pay-fg-1);
   font-size: 11px; font-weight: 600;
+  line-height: 1;
 }
 .reorder:hover .reorderCta { background: var(--pay-brand); }
 

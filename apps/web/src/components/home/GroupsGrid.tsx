@@ -1,6 +1,5 @@
 'use client'
 import Link from 'next/link'
-import Image from 'next/image'
 import { useState, useMemo } from 'react'
 import { useTranslations } from 'next-intl'
 import s from './GroupsGrid.module.css'
@@ -126,7 +125,9 @@ export function GroupsGrid({ groups, initialQuery = '' }: { groups: Group[]; ini
 function GroupCard({ group }: { group: Group }) {
   const t = useTranslations('groups')
   const localIcon = SERVICE_ICONS[group.group]
+  const iconSrc = group.icon || localIcon
   const [loaded, setLoaded] = useState(false)
+  const [errored, setErrored] = useState(false)
 
   const sub = group.category === 'games'
     ? t('games')
@@ -137,15 +138,17 @@ function GroupCard({ group }: { group: Group }) {
   return (
     <Link href={`/services/${encodeURIComponent(group.group)}`} className={s.card}>
       <div className={`${s.iconWrap} ${loaded ? s.iconWrapLoaded : ''}`}>
-        {localIcon || group.icon ? (
-          <Image
-            src={localIcon ?? group.icon!}
+        {iconSrc && !errored ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={iconSrc}
             alt={group.group}
             width={40}
             height={40}
             loading="lazy"
             onLoad={() => setLoaded(true)}
-            style={{ objectFit: 'contain' }}
+            onError={() => setErrored(true)}
+            style={{ objectFit: 'contain', width: 40, height: 40 }}
           />
         ) : (
           <span className={s.iconFallback}>{group.group[0]}</span>
@@ -158,7 +161,7 @@ function GroupCard({ group }: { group: Group }) {
       </span>
 
       <span className={s.cardCta}>
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', flexShrink: 0 }}>
           <path d="M5 12h14M12 5l7 7-7 7"/>
         </svg>
         {t('browse')}

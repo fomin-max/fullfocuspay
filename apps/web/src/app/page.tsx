@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { NavbarServer as Navbar } from '@/components/layout/NavbarServer'
 import { GroupsGrid } from '@/components/home/GroupsGrid'
@@ -33,9 +34,9 @@ export default async function HomePage() {
         <div className={s.pageHead}>
           <div>
             <div className={s.crumb}>
-              <span>{t('crumbServices')}</span>
+              <Link href="/services" className={s.crumbLink}>{t('crumbServices')}</Link>
               <span className={s.sep}>/</span>
-              <span>{t('crumbGames')}</span>
+              <Link href="/services/games" className={s.crumbLink}>{t('crumbGames')}</Link>
               <span className={s.sep}>/</span>
               <span style={{ color: 'var(--pay-fg-2)' }}>Steam</span>
             </div>
@@ -64,7 +65,7 @@ export default async function HomePage() {
           {/* Fulfilled cell */}
           <div className={s.statLive}>
             <span className={s.statLiveL}>{t('statsLive')}</span>
-            <span className={s.statLiveN}>350+</span>
+            <span className={s.statLiveN}>419+</span>
             <span className={s.statLiveSub}>{t('statsLiveSub')}</span>
           </div>
 
@@ -91,10 +92,7 @@ export default async function HomePage() {
             </div>
             <span className={s.statL}>{t('statsDelivery')}</span>
             <div className={s.statRow}>
-              <span className={s.statN}>42<span className={s.unit}>s</span></span>
-              <svg className={s.spark} viewBox="0 0 60 20" fill="none" preserveAspectRatio="none">
-                <polyline points="0,14 8,11 14,13 20,9 26,10 32,6 40,8 48,5 54,6 60,4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-              </svg>
+              <span className={s.statN}>instant</span>
             </div>
           </div>
 
@@ -122,7 +120,7 @@ export default async function HomePage() {
             </div>
             <span className={s.statL}>{t('statsAvgOrder')}</span>
             <div className={s.statRow}>
-              <span className={s.statN}>~1 500<span className={s.unit}>₽</span></span>
+              <span className={s.statN}>~671<span className={s.unit}>₽</span></span>
             </div>
           </div>
 

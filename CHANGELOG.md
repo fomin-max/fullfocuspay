@@ -1,9 +1,50 @@
 # Changelog
 
+## [1.5.0] — 2026-05-22
+
+### Промокоды — исправление логики
+- Проверка уже-использованного промокода: `notIn: ['failed','expired']` → `in: ['paid','processing','completed']` — заказы в `awaiting_payment` без оплаты больше не блокируют повторное использование кода
+- `promoCode.usedCount` инкрементируется только при фактическом завершении заказа: в `/orders/:id/complete` (Steam) и в `check-status` при переходе в `completed` (non-Steam), а не при создании заказа
+
+### Иконки сервисов (GroupsGrid)
+- Замена `next/image <Image>` на обычный `<img>` — Next.js не оптимизирует SVG по умолчанию, что приводило к пустому рендеру
+- API-иконка (PNG с s3.api.foreignpay.ru) теперь primary source; локальный SVG — fallback
+- `onError` state → показывает букву-фоллбэк если оба источника недоступны
+
+### Delivery time — "instant" вместо хардкода
+- Везде где раньше было "42 сек" / "63 сек" — теперь "instant" (EN) / "мгновенно" (RU)
+- `en.json`: `etaMeta`, `checkout.eta.title`, `subSteam/subSteamNoTime/subWithTime`, `statsDelivery`, `subline`
+- `ru.json`: аналогично
+- OrderSuccess: удалён блок "Delivery time" со счётчиком секунд
+
+### OrderSuccess — UX
+- Ссылка на Steam-профиль (`<a href="steamcommunity.com/...">`) убрана → просто `<span>` с логином
+- "Go to Orders" показывается только залогиненным пользователям (проверка через `/api/auth/me`)
+- "Top up again" редиректит на `/` (главная) вместо устаревшей `/top-up`
+- `heroGlow`: фикс overflow (`inset: 0` + ellipse-градиенты вместо fixed 800×800px позиции)
+- Временная тест-страница `/test-success` удалена
+
+### Главная страница
+- Breadcrumbs "Services / Games" сделаны кликабельными через `<Link>`
+- Stats обновлены по реальным данным: 419+ заказов, ~671₽ avg top-up
+- Delivery stat: убрана sparkline, показывает "instant" без единиц
+
+### Глобальный фикс выравнивания иконок
+- `globals.css`: `svg { display: block; flex-shrink: 0 }` + `button, a { line-height: 1 }` — иконки в кнопках выровнены по всему приложению
+- Live dot (`pulse-dot`): `display: block; align-self: center` в Home, OrderSuccess, CheckoutForm, page.module
+- `.unit`, `.cardSub`, `.reorderSub`: `font-mono` → `font-sans`
+
+### Логотип v2
+- Mark, wordmark, favicon переработаны: градиентный фон (#863BFF → #381176), шевроны с white/mint градиентами
+- `src/app/icon.svg` переработан с `<defs>` и тремя linearGradient
+
+### Мобильная вёрстка
+- Checkout payment method: на ≤480px флаг "recommended"/"soon" переносится на вторую строку (не обрезается)
+
 ## [1.4.0] — 2026-05-20
 
 ### Design system — главная страница
-- **Stats trust bar**: плоская сетка 4 колонки → 5-колонный trust bar: левая ячейка "FULFILLED · 350+" + 4 ячейки с иконками (services, delivery+sparkline, success rate, avg top-up). Радиальный violet bloom слева, зелёная иконка shield для success rate
+- **Stats trust bar**: плоская сетка 4 колонки → 5-колонный trust bar: левая ячейка "FULFILLED · 450+" + 4 ячейки с иконками (services, delivery+sparkline, success rate, avg top-up). Радиальный violet bloom слева, зелёная иконка shield для success rate
 - **Promo code redesign**: кнопка-триггер с ticket-иконкой и анимированным шевроном → collapsible expand с `data-open`/`max-height` анимацией. Applied state — зелёный баннер с code-пиллом и кнопкой удаления
 - **Stipay modal redesign**: brand bridge (dim "S" → dashed arrow → FFP mark), eyebrow с pulse-dot "С возвращением", 3 перка с green check icons, dashed промо-баннер STIPAY10 −10%
 

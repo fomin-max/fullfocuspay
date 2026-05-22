@@ -79,7 +79,7 @@ export async function orderRoutes(app: FastifyInstance) {
           where: {
             steamLogin: steamLogin.toLowerCase().trim(),
             promoCode: promo.code,
-            status: { notIn: ['failed', 'expired'] },
+            status: { in: ['paid', 'processing', 'completed'] },
           },
         })
         if (alreadyUsed > 0) {
@@ -154,7 +154,7 @@ export async function orderRoutes(app: FastifyInstance) {
             where: {
               steamLogin: steamLogin.toLowerCase().trim(),
               promoCode: promo!.code,
-              status: { notIn: ['failed', 'expired'] },
+              status: { in: ['paid', 'processing', 'completed'] },
             },
           })
           if (alreadyUsed === 0) {
@@ -190,13 +190,7 @@ export async function orderRoutes(app: FastifyInstance) {
         },
       })
 
-      // Increment global use counter
-      if (resolvedPromo) {
-        await prisma.promoCode.update({
-          where: { code: resolvedPromo.code },
-          data: { usedCount: { increment: 1 } },
-        })
-      }
+      // usedCount incremented only on payment completion, not here
 
       const pay = await fp.steamPay({
         steamUsername: steamLogin,
@@ -353,6 +347,12 @@ export async function orderRoutes(app: FastifyInstance) {
 
       if (order.productType === 'STEAM' && order.status === 'awaiting_payment') {
         await prisma.order.update({ where: { id }, data: { status: 'completed' } })
+        if (order.promoCode) {
+          await prisma.promoCode.update({
+            where: { code: order.promoCode },
+            data: { usedCount: { increment: 1 } },
+          })
+        }
       }
 
       const updated = await prisma.order.findUnique({ where: { id } })
@@ -407,6 +407,12 @@ export async function orderRoutes(app: FastifyInstance) {
             where: { id },
             data: { status: 'completed', ...resultData },
           })
+          if (order.promoCode) {
+            await prisma.promoCode.update({
+              where: { code: order.promoCode },
+              data: { usedCount: { increment: 1 } },
+            })
+          }
         } else if (txStatus?.status === 'Expired') {
           await prisma.order.update({ where: { id }, data: { status: 'expired' } })
         }

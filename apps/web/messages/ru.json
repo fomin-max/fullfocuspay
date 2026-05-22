@@ -15,7 +15,7 @@
   "home": {
     "live": "Всё работает",
     "headline": "Платите сейчас.\nИграйте сразу.",
-    "subline": "{count}+ сервисов напрямую. Оплата через СБП — доставка за 60 секунд.",
+    "subline": "{count}+ сервисов напрямую. Оплата через СБП — мгновенная доставка.",
     "topupSteam": "Пополнить Steam",
     "browse": "Все сервисы",
     "allServices": "Все сервисы",
@@ -26,7 +26,7 @@
     "subGuest": "Прямая оплата за 60 секунд. Без регистрации — только логин Steam.",
     "subAuth": "Быстрое пополнение ниже — без лишних шагов.",
     "statsServices": "сервисов",
-    "statsDelivery": "среднее время",
+    "statsDelivery": "доставка",
     "statsSuccess": "успешных · 30д",
     "statsAvgOrder": "ср. пополнение",
     "statsLive": "ВЫПОЛНЕНО",
@@ -41,7 +41,7 @@
   "steamQuickPay": {
     "eyebrow": "популярное · игры",
     "svcTitle": "Пополнить Steam",
-    "etaMeta": "~42 с. доставка",
+    "etaMeta": "мгновенная доставка",
     "fromMeta": "от 100 ₽",
     "guestNote": "без регистрации",
     "accountLabel": "Ваш Steam аккаунт",
@@ -158,7 +158,7 @@
       "usdtFlag": "скоро"
     },
     "eta": {
-      "title": "Доставка за ~42 секунды",
+      "title": "Мгновенная доставка",
       "sub": "После подтверждения оплаты через СБП",
       "start": "СБП оплата",
       "end": "получено"
@@ -250,9 +250,9 @@
     "titleSteam": "Кошелёк Steam пополнен.",
     "titleVoucher": "Код доставлен.",
     "titleTopup": "{name} — готово.",
-    "subSteam": "Доставлено за {sec} сек. Средства на аккаунте @{login} в Steam.",
-    "subSteamNoTime": "Средства зачислены на аккаунт @{login} в Steam.",
-    "subWithTime": "Доставлено за {sec} сек.",
+    "subSteam": "Зачислено сразу после оплаты. Средства на аккаунте @{login} в Steam.",
+    "subSteamNoTime": "Зачислено сразу после оплаты. Средства на аккаунте @{login} в Steam.",
+    "subWithTime": "Зачислено сразу после оплаты.",
     "subGeneric": "Ваш заказ успешно выполнен.",
     "processedSteam": "{amount} {currency} отправлено в Steam",
     "processedVoucher": "{name} выполнено",

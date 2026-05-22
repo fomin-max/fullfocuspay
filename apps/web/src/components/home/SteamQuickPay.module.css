@@ -26,20 +26,6 @@
   z-index: -1;
 }
 
-/* Tech grid texture */
-.qpay::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(242,242,247,0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(242,242,247,0.035) 1px, transparent 1px);
-  background-size: 32px 32px;
-  -webkit-mask-image: radial-gradient(65% 65% at 25% 50%, black 0%, transparent 70%);
-  mask-image: radial-gradient(65% 65% at 25% 50%, black 0%, transparent 70%);
-  pointer-events: none;
-  z-index: -1;
-}
 
 /* ── Left column — service + amount picker ── */
 .main {
@@ -120,8 +106,9 @@
   background: var(--pay-success);
   box-shadow: 0 0 0 3px rgba(0,255,182,0.20);
   animation: pulse-dot 1.8s ease infinite;
-  display: inline-block;
+  display: block;
   flex-shrink: 0;
+  align-self: center;
 }
 
 .metaDot {
@@ -625,6 +612,7 @@
 .trust {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   color: var(--pay-fg-3);
   font-size: 11.5px;

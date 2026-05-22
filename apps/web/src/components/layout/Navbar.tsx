@@ -14,9 +14,24 @@ function LogoWordmark() {
   return (
     <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
       <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ flexShrink: 0 }}>
-        <rect width="64" height="64" rx="14" fill="#863bff"/>
-        <path d="M18 18 L30 32 L18 46" stroke="#F2F2F7" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M32 18 L44 32 L32 46" stroke="#00FFB6" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M50 0H14C6.268 0 0 6.268 0 14V50C0 57.732 6.268 64 14 64H50C57.732 64 64 57.732 64 50V14C64 6.268 57.732 0 50 0Z" fill="url(#nb_bg)"/>
+        <path d="M18 18L30 32.5L18 47" stroke="url(#nb_l1)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M33 18L45 32.5L33 47" stroke="url(#nb_l2)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+        <defs>
+          <linearGradient id="nb_bg" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#863BFF"/>
+            <stop offset="0.471" stopColor="#6B2FCC"/>
+            <stop offset="1" stopColor="#381176"/>
+          </linearGradient>
+          <linearGradient id="nb_l1" x1="24" y1="18" x2="24" y2="47" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#F2F2F7"/>
+            <stop offset="1" stopColor="#D5D5FF"/>
+          </linearGradient>
+          <linearGradient id="nb_l2" x1="39" y1="18" x2="39" y2="47" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#00FFB6"/>
+            <stop offset="1" stopColor="#71FCD4"/>
+          </linearGradient>
+        </defs>
       </svg>
       <span style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontSize: '15px', fontWeight: 800, letterSpacing: '-0.3px', color: '#F2F2F7' }} aria-label="Full Focus Pay">
         fullfocuspay

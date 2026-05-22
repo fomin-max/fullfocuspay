@@ -266,7 +266,9 @@
   height: 6px;
   border-radius: 50%;
   background: var(--pay-success);
-  display: inline-block;
+  display: block;
+  flex-shrink: 0;
+  align-self: center;
   animation: livePulse 1.8s ease infinite;
 }
 

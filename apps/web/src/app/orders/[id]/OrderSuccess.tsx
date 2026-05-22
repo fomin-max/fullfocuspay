@@ -32,7 +32,7 @@ const CONFETTI = [
 ]
 
 const POPULAR = [
-  { key: 'steam',   logo: '/assets/services/steam.svg',   href: '/top-up' },
+  { key: 'steam',   logo: '/assets/services/steam.svg',   href: '/' },
   { key: 'discord', logo: '/assets/services/discord.svg', href: '/services/Discord%20Nitro' },
   { key: 'chatgpt', logo: '/assets/services/openai.svg',  href: '/services/ChatGPT' },
 ]
@@ -41,10 +41,6 @@ function formatShortId(id: string) {
   return `FFP-${id.slice(-7).toUpperCase()}`
 }
 
-function deliverySec(createdAt: string, updatedAt: string) {
-  const sec = Math.round((new Date(updatedAt).getTime() - new Date(createdAt).getTime()) / 1000)
-  return sec > 0 && sec < 3600 ? sec : null
-}
 
 function getServiceLogo(productName: string, productType: string): string | null {
   const n = productName.toLowerCase()
@@ -73,6 +69,14 @@ export function OrderSuccess({ order }: { order: Order }) {
   const locale = useLocale()
   const [copiedId, setCopiedId] = useState(false)
   const [dateStr, setDateStr] = useState('')
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
+
+  useEffect(() => {
+    const api = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'
+    fetch(`${api}/api/auth/me`, { credentials: 'include' })
+      .then(r => r.ok ? setIsLoggedIn(true) : null)
+      .catch(() => null)
+  }, [])
 
   useEffect(() => {
     const d = new Date(order.updatedAt)
@@ -84,7 +88,7 @@ export function OrderSuccess({ order }: { order: Order }) {
 
   const shortId = formatShortId(order.id)
   const logo = getServiceLogo(order.productName, order.productType)
-  const sec = deliverySec(order.createdAt, order.updatedAt)
+
   const { whole, frac } = formatAmount(order.userAmount)
   const { whole: totalWhole, frac: totalFrac } = formatAmount(order.amount)
   const sign = order.currency === 'RUB' ? '₽' : order.currency === 'USD' ? '$' : order.currency
@@ -98,8 +102,8 @@ export function OrderSuccess({ order }: { order: Order }) {
     : t('titleTopup', { name: order.productName })
 
   const sub = isSteam && order.steamLogin
-    ? sec ? t('subSteam', { sec, login: order.steamLogin }) : t('subSteamNoTime', { login: order.steamLogin })
-    : sec ? t('subWithTime', { sec }) : t('subGeneric')
+    ? t('subSteam', { login: order.steamLogin })
+    : t('subWithTime')
 
   function copyOrderId() {
     navigator.clipboard.writeText(shortId)
@@ -176,7 +180,7 @@ export function OrderSuccess({ order }: { order: Order }) {
           {t('liveJustNow')}
         </div>
         <h1 className={s.heroTitle}>{title}</h1>
-        <p className={s.heroSub} dangerouslySetInnerHTML={{ __html: sub.replace(/(\d+ сек|\d+ sec)/, '<strong>$1</strong>') }} />
+        <p className={s.heroSub}>{sub}</p>
 
         {/* Receipt band */}
         <div className={s.receiptBand}>
@@ -196,14 +200,7 @@ export function OrderSuccess({ order }: { order: Order }) {
             <span>
               {isSteam && order.steamLogin ? (
                 <>
-                  <a
-                    href={`https://steamcommunity.com/id/${order.steamLogin}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={s.receiptHandle}
-                  >
-                    @{order.steamLogin}
-                  </a>
+                  <span className={s.receiptHandle}>@{order.steamLogin}</span>
                   <div className={s.receiptSub}>Steam · {t('verified')}</div>
                 </>
               ) : (
@@ -241,12 +238,6 @@ export function OrderSuccess({ order }: { order: Order }) {
             <dd className={s.statValue}>{dateStr || '—'}</dd>
           </div>
           <div className={s.stat}>
-            <dt className={s.statLabel}>{t('deliveryTime')}</dt>
-            <dd className={s.statValue}>
-              {sec ? <strong style={{ color: 'var(--pay-success-fg)' }}>{sec} {locale === 'ru' ? 'сек' : 'sec'}</strong> : '—'}
-            </dd>
-          </div>
-          <div className={s.stat}>
             <dt className={s.statLabel}>{t('status')}</dt>
             <dd className={s.statValue}>
               <span className={s.statusChip}>
@@ -259,18 +250,20 @@ export function OrderSuccess({ order }: { order: Order }) {
 
         {/* Actions */}
         <div className={s.actions}>
-          <Link href="/top-up" className={s.btnPrimary}>
+          <Link href="/" className={s.btnPrimary}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', flexShrink: 0 }}>
               <path d="M12 5v14M5 12h14"/>
             </svg>
             {t('topUpAgain')}
           </Link>
-          <Link href="/orders" className={s.btnGhost}>
-            {t('goToOrders')}
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', flexShrink: 0 }}>
-              <path d="m9 6 6 6-6 6"/>
-            </svg>
-          </Link>
+          {isLoggedIn && (
+            <Link href="/orders" className={s.btnGhost}>
+              {t('goToOrders')}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', flexShrink: 0 }}>
+                <path d="m9 6 6 6-6 6"/>
+              </svg>
+            </Link>
+          )}
         </div>
       </section>
 
@@ -448,10 +441,12 @@ export function OrderSuccess({ order }: { order: Order }) {
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', flexShrink: 0 }}><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>
                 {copiedId ? t('copiedId') : t('copyId')}
               </button>
-              <Link href="/orders" className={s.receiptActionBtn}>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', flexShrink: 0 }}><path d="m9 6 6 6-6 6"/></svg>
-                {t('goToOrders')}
-              </Link>
+              {isLoggedIn && (
+                <Link href="/orders" className={s.receiptActionBtn}>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', flexShrink: 0 }}><path d="m9 6 6 6-6 6"/></svg>
+                  {t('goToOrders')}
+                </Link>
+              )}
             </div>
 
             <div className={s.summaryFoot}>

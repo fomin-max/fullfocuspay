@@ -1,6 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="248" height="64" viewBox="0 0 248 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#863bff"></rect>
-  <path d="M18 18 L30 32 L18 46" stroke="#F2F2F7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
-  <path d="M32 18 L44 32 L32 46" stroke="#00FFB6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
-  <text x="80" y="42" font-family="Manrope, system-ui, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.7" fill="#F2F2F7">fullfocuspay</text>
+<svg width="249" height="83" viewBox="0 0 249 83" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M62 9H26C18.268 9 12 15.268 12 23V59C12 66.732 18.268 73 26 73H62C69.732 73 76 66.732 76 59V23C76 15.268 69.732 9 62 9Z" fill="url(#paint0_linear_7094_49)"/>
+<g filter="url(#filter0_d_7094_49)">
+<path d="M30 27L42 41.5L30 56" stroke="url(#paint1_linear_7094_49)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g filter="url(#filter1_d_7094_49)">
+<path d="M45 27L57 41.5L45 56" stroke="url(#paint2_linear_7094_49)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="92" y="50" font-family="Manrope, system-ui, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#F2F2F7">fullfocuspay</text>
+<defs>
+<filter id="filter0_d_7094_49" x="25.6" y="24.5" width="20.8" height="38.9" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="3"/>
+<feGaussianBlur stdDeviation="0.95"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_7094_49"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_7094_49" result="shape"/>
+</filter>
+<filter id="filter1_d_7094_49" x="41.4" y="24.5" width="19.2" height="38.1" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="3"/>
+<feGaussianBlur stdDeviation="0.55"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_7094_49"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_7094_49" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_7094_49" x1="44" y1="9" x2="44" y2="73" gradientUnits="userSpaceOnUse">
+<stop stop-color="#863BFF"/>
+<stop offset="0.471154" stop-color="#6B2FCC"/>
+<stop offset="1" stop-color="#381176"/>
+</linearGradient>
+<linearGradient id="paint1_linear_7094_49" x1="36" y1="27" x2="36" y2="56" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F2F2F7"/>
+<stop offset="1" stop-color="#D5D5FF"/>
+</linearGradient>
+<linearGradient id="paint2_linear_7094_49" x1="51" y1="27" x2="51" y2="56" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00FFB6"/>
+<stop offset="1" stop-color="#71FCD4"/>
+</linearGradient>
+</defs>
 </svg>
