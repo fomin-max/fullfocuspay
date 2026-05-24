@@ -106,3 +106,8 @@ button, a {
   0%, 100% { box-shadow: 0 0 0 0 rgba(0,255,182,0.45); }
   50%       { box-shadow: 0 0 0 5px rgba(0,255,182,0.0); }
 }
+
+@media print {
+  nav, header, [class*="Navbar"] { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+}

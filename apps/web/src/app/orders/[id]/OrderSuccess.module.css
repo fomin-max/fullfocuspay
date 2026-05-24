@@ -540,10 +540,6 @@ a.receiptHandle:hover { color: var(--pay-fg-2); text-decoration: underline; }
   display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
 }
 
-@media print {
-  :global(nav), :global(header), :global([class*="Navbar"]) { display: none !important; }
-  :global(body) { background: #fff !important; color: #000 !important; }
-}
 .receiptActionBtn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   height: 36px; padding: 0 12px;
