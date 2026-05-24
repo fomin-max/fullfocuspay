@@ -3,6 +3,8 @@ import { useState, useCallback, useRef, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 import s from './SteamQuickPay.module.css'
 
+const LAST_STEAM_KEY = 'ffp_last_steam_login'
+
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'
 
 const PRESETS = [
@@ -45,20 +47,6 @@ function ErrorIcon() {
   )
 }
 
-function SteamLogo() {
-  return (
-    <svg width="48" height="48" viewBox="0 0 40 40" fill="none">
-      <rect width="40" height="40" rx="10" fill="#1b2838"/>
-      <path d="M20 8C13.373 8 8 13.373 8 20c0 5.49 3.504 10.19 8.435 11.93l3.215-7.7a4.5 4.5 0 1 1 5.96-5.96l7.7-3.214C31.19 11.504 26.49 8 20 8Z" fill="url(#sg)"/>
-      <path d="M16.65 21.97a3 3 0 1 0 1.23 5.87l-2.89-1.2a2.2 2.2 0 1 1 2.9-2.9l1.2 2.89a3 3 0 0 0-2.44-4.66Z" fill="white" opacity="0.9"/>
-      <defs>
-        <linearGradient id="sg" x1="8" y1="8" x2="33" y2="33" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#00b4ff"/><stop offset="1" stopColor="#1b6b9e"/>
-        </linearGradient>
-      </defs>
-    </svg>
-  )
-}
 
 export function SteamQuickPay({ isLoggedIn }: Props) {
   const t = useTranslations('steamQuickPay')
@@ -67,6 +55,8 @@ export function SteamQuickPay({ isLoggedIn }: Props) {
   const [login, setLogin] = useState('')
   const [verifyState, setVerifyState] = useState<VerifyState>('idle')
   const [transactionId, setTransactionId] = useState<string | null>(null)
+  const [prefillDismissed, setPrefillDismissed] = useState(false)
+  const [prefillLogin, setPrefillLogin] = useState<string | null>(null)
 
   // Amount
   const [selectedPreset, setSelectedPreset] = useState<number | null>(DEFAULT_AMT)
@@ -93,6 +83,26 @@ export function SteamQuickPay({ isLoggedIn }: Props) {
   const checkingRef  = useRef(false)
 
   useEffect(() => () => { if (debounceRef.current) clearTimeout(debounceRef.current) }, [])
+
+  // Load last used steam login: from /auth/me for logged-in users, localStorage as fallback
+  useEffect(() => {
+    if (isLoggedIn) {
+      fetch(`${API}/api/auth/me`, { credentials: 'include' })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          const saved = data?.result?.user?.lastSteamLogin
+          if (saved) setPrefillLogin(saved)
+          else {
+            try { const ls = localStorage.getItem(LAST_STEAM_KEY); if (ls) setPrefillLogin(ls) } catch {}
+          }
+        })
+        .catch(() => {
+          try { const ls = localStorage.getItem(LAST_STEAM_KEY); if (ls) setPrefillLogin(ls) } catch {}
+        })
+    } else {
+      try { const ls = localStorage.getItem(LAST_STEAM_KEY); if (ls) setPrefillLogin(ls) } catch {}
+    }
+  }, [isLoggedIn]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const fetchRate = useCallback(async (netAmount: number) => {
     setRateLoading(true)
@@ -218,6 +228,7 @@ export function SteamQuickPay({ isLoggedIn }: Props) {
       })
       const data = await res.json()
       if (res.ok && data.result?.payUrl) {
+        try { localStorage.setItem(LAST_STEAM_KEY, login.trim()) } catch {}
         window.location.href = data.result.payUrl
         return
       }
@@ -253,7 +264,10 @@ export function SteamQuickPay({ isLoggedIn }: Props) {
 
         {/* Service identity */}
         <header className={s.svc}>
-          <div className={s.svcLogo}><SteamLogo /></div>
+          <div className={s.svcLogo}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/services/steam.svg" alt="Steam" width={64} height={64} style={{ display: 'block', width: '100%', height: '100%' }} />
+          </div>
           <div className={s.svcText}>
             <span className={s.eyebrow}>{t('eyebrow')}</span>
             <h2 className={s.svcTitle}>{t('svcTitle')}</h2>
@@ -272,6 +286,34 @@ export function SteamQuickPay({ isLoggedIn }: Props) {
             <span className={s.labelL}>{isLoggedIn ? t('accountLabel') : t('accountLabelStep')}</span>
             <span className={s.labelR}>{t('accountHint')}</span>
           </div>
+
+          {/* Prefill chip — shown when there's a saved login and user hasn't dismissed it */}
+          {prefillLogin && !prefillDismissed && verifyState === 'idle' && !login && (
+            <div className={s.prefillChip}>
+              <CheckIcon size={14} color="var(--pay-success)" />
+              <span className={s.prefillHandle}>@{prefillLogin}</span>
+              <button
+                type="button"
+                className={s.prefillUse}
+                onClick={() => {
+                  setLogin(prefillLogin)
+                  setPrefillDismissed(true)
+                  checkAccount(prefillLogin)
+                }}
+              >
+                {t('usePrefill')}
+              </button>
+              <button
+                type="button"
+                className={s.prefillChange}
+                onClick={() => setPrefillDismissed(true)}
+                aria-label="Change account"
+              >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+          )}
+
           <div className={s.accRow}>
             <label className={[s.field, verifyState === 'found' ? s.fieldOk : '', verifyState === 'error' ? s.fieldErr : ''].join(' ')}>
               <input
@@ -340,8 +382,8 @@ export function SteamQuickPay({ isLoggedIn }: Props) {
           </div>
         </div>
 
-        {/* Custom amount — no prefix/suffix, numeric-only with validation */}
-        <div>
+        {/* Custom amount with min-max hint */}
+        <div className={s.customRow}>
           <label className={[s.field, amountError ? s.fieldErr : ''].join(' ')}>
             <input
               type="text"
@@ -352,8 +394,12 @@ export function SteamQuickPay({ isLoggedIn }: Props) {
               autoComplete="off"
             />
           </label>
-          {amountError && <div className={s.amountErrorMsg}>{t('amountError')}</div>}
+          <div className={s.limits}>
+            <span className={s.limitsLabel}>{t('minLabel')}</span>
+            <span className={s.limitsMono}>{t('minValue')}</span>
+          </div>
         </div>
+        {amountError && <div className={s.amountErrorMsg}>{t('amountError')}</div>}
       </div>
 
       {/* ── RIGHT ── */}

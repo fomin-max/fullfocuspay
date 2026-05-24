@@ -38,9 +38,9 @@ function popularityIndex(name: string) {
   return i === -1 ? POPULAR_ORDER.length : i
 }
 
-export function GroupsGrid({ groups, initialQuery = '' }: { groups: Group[]; initialQuery?: string }) {
+export function GroupsGrid({ groups, initialQuery = '', initialCategory = 'All' }: { groups: Group[]; initialQuery?: string; initialCategory?: string }) {
   const t = useTranslations('groups')
-  const [activeCategory, setActiveCategory] = useState('All')
+  const [activeCategory, setActiveCategory] = useState(initialCategory)
   const [query, setQuery] = useState(initialQuery)
 
   const unique = useMemo(

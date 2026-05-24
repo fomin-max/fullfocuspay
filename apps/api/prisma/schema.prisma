@@ -8,14 +8,15 @@ datasource db {
 }
 
 model User {
-  id        String    @id @default(cuid())
-  email     String    @unique
-  name      String?
-  provider  String    @default("email")
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  sessions  Session[]
-  orders    Order[]
+  id              String    @id @default(cuid())
+  email           String    @unique
+  name            String?
+  provider        String    @default("email")
+  lastSteamLogin  String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  sessions        Session[]
+  orders          Order[]
 }
 
 model Session {
@@ -90,4 +91,17 @@ enum OrderStatus {
   failed
   refunded
   expired
+}
+
+// All product IDs ever seen — used as baseline for diff detection
+model KnownProduct {
+  productId Int @id
+}
+
+// Products discovered since tracking started (shown as "New arrivals")
+model NewProduct {
+  productId    Int      @id
+  name         String
+  group        String?
+  discoveredAt DateTime @default(now())
 }

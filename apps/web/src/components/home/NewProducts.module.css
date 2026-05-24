@@ -1,0 +1,132 @@
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--pay-font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--pay-fg-1);
+}
+
+.seeAll {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pay-brand-hover);
+  text-decoration: none;
+  transition: color var(--pay-duration-fast) var(--pay-ease);
+}
+.seeAll:hover { color: var(--pay-fg-1); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--pay-surface-1);
+  border: 1px solid var(--pay-border-1);
+  border-radius: var(--pay-radius-md);
+  text-decoration: none;
+  color: var(--pay-fg-1);
+  transition: border-color var(--pay-duration-fast) var(--pay-ease), background var(--pay-duration-fast) var(--pay-ease);
+  overflow: hidden;
+}
+
+.card:hover {
+  border-color: var(--pay-border-3);
+  background: var(--pay-surface-2);
+}
+
+.newBadge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pay-brand-hover);
+  background: rgba(102,50,250,0.15);
+  border-bottom-left-radius: var(--pay-radius-sm);
+  padding: 3px 7px;
+  line-height: 1.4;
+  border-left: 1px solid rgba(102,50,250,0.25);
+  border-bottom: 1px solid rgba(102,50,250,0.25);
+}
+
+.iconWrap {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--pay-bg-1);
+  border: 1px solid var(--pay-border-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.iconFallback {
+  font-family: var(--pay-font-sans);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--pay-fg-2);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cardName {
+  font-family: var(--pay-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pay-fg-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardGroup {
+  font-size: 11px;
+  color: var(--pay-fg-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardPrice {
+  font-family: var(--pay-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pay-success-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .card { padding: 12px; gap: 10px; }
+}
+
+@media (max-width: 400px) {
+  .grid { grid-template-columns: 1fr; }
+}

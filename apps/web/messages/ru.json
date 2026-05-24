@@ -26,13 +26,35 @@
     "subGuest": "Прямая оплата за 60 секунд. Без регистрации — только логин Steam.",
     "subAuth": "Быстрое пополнение ниже — без лишних шагов.",
     "statsServices": "сервисов",
-    "statsDelivery": "доставка",
+    "statsDelivery": "ср. доставка",
     "statsInstant": "мгновенно",
     "statsSuccess": "успешных · 30д",
     "statsAvgOrder": "ср. пополнение",
     "statsLive": "ВЫПОЛНЕНО",
     "statsLiveSub": "заказов завершено",
+    "statsOrders": "выполнено",
     "popularServices": "Популярные сервисы",
+    "popularCard": {
+      "sub": "Пополнение в два клика. Без комиссий."
+    },
+    "popularBadge": "хит",
+    "recentOrders": {
+      "title": "Последние заказы",
+      "viewAll": "Все заказы",
+      "last30d": "За 30 дней",
+      "signIn": "Войдите, чтобы видеть историю заказов",
+      "signInBtn": "Войти"
+    },
+    "newArrivals": {
+      "title": "Новые товары",
+      "sub": "Недавно добавили в каталог",
+      "viewAll": "Все сервисы"
+    },
+    "newProducts": {
+      "title": "Новые товары",
+      "seeAll": "Все сервисы →",
+      "newBadge": "NEW"
+    },
     "stats": {
       "services": "сервисов",
       "delivery": "среднее время",
@@ -56,8 +78,9 @@
     "amountLabel": "Выберите сумму",
     "amountLabelStep": "2 · Выберите сумму",
     "rateHint": "Курс · 1:1 RUB",
-    "popularFlag": "хит",
+    "popularFlag": "ТОП",
     "customAmountPlaceholder": "Своя сумма",
+    "usePrefill": "Использовать",
     "amountError": "Введите сумму от 100 до 50 000 ₽",
     "minLabel": "Мин – макс",
     "minValue": "100 – 50 000 ₽",
@@ -231,6 +254,7 @@
     "amount": "Сумма",
     "processingFee": "Комиссия за обработку",
     "paid": "Оплачено",
+    "downloadPdf": "Скачать PDF",
     "copyId": "Копировать",
     "copiedId": "Скопировано!",
     "issuedBy": "Выдано Full Focus Pay · {date}",

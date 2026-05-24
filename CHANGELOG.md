@@ -1,5 +1,33 @@
 # Changelog
 
+## [1.7.0] — 2026-05-25
+
+### Главная — Home Dashboard v3
+- Stats strip: 4 равных колонки (сервисов / доставка / успешных·30д / выполнено) вместо FULFILLED-ячейки + 4 иконочных блоков
+- `PopularServicesCard` — карточка "Популярные сервисы" с табами All/Игры/Бизнес и сеткой 4×2 тайлов; бейдж "хит" на Steam, Discord, Spotify
+- `NewArrivalsCard` — карточка "Новые товары" (правая колонка): список 8 новейших товаров из БД с ценами и бейджем NEW
+- Layout: 2-колонная сетка `1.55fr 1fr` с `stretch` (одинаковая высота блоков), коллапс ≤1080px
+- Удалены: NewProducts (секция на главной), GroupsGrid (убран с главной, остался на /services)
+- Иконка Steam: заменена самодельная inline SVG → `/assets/services/steam.svg` (настоящий логотип Steam)
+- `steam.svg` обновлён: официальный gear-cog логотип #66C0F4 на фоне #1B2838
+
+### Каталог — автоматический трекинг новых товаров
+- **`GET /api/products/new`** теперь читает из БД, а не сортирует по product_id
+- Новые Prisma-модели: `KnownProduct` (снапшот-baseline), `NewProduct` (обнаруженные с discoveredAt)
+- `catalogScanner.ts`: при старте API — baseline-сидинг если первый запуск; ежедневно в 09:00 МСК diff каталога ForeignPay → новые товары пишутся в `NewProduct`; записи старше 30 дней удаляются
+- При первом запуске на проде: `MANUAL_SEED_IDS` (Resident Evil Requiem и др.) засеяны как новые
+- Зависимость: `node-cron` добавлен в package.json
+
+### Миграции БД
+- `20260524_add_last_steam_login` — `User.lastSteamLogin String?`
+- `20260524_add_catalog_tracking` — модели `KnownProduct`, `NewProduct`
+
+### /services — скролл в начало
+- `ScrollToTop` компонент подключён к `/services` — страница всегда открывается с верха
+
+### i18n
+- Новые ключи в `home`: `statsOrders`, `statsDelivery` (обновлён), `statsSuccess` ("·30д"), `popularCard.sub`, `popularBadge`, `recentOrders.*`, `newArrivals.*`
+
 ## [1.6.0] — 2026-05-22
 
 ### Email — замена Resend на Yandex SMTP

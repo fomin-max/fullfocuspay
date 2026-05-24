@@ -51,7 +51,7 @@ export async function authRoutes(app: FastifyInstance) {
     if (!token) return reply.code(401).send({ error: { message: 'Not authenticated', code: 401 } })
     const user = await auth.getSessionUser(token)
     if (!user) return reply.code(401).send({ error: { message: 'Session expired', code: 401 } })
-    return { result: { user: { id: user.id, email: user.email, name: user.name } } }
+    return { result: { user: { id: user.id, email: user.email, name: user.name, lastSteamLogin: (user as any).lastSteamLogin ?? null } } }
   })
 
   // Logout

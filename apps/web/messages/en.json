@@ -26,13 +26,35 @@
     "subGuest": "Pay direct in 60 seconds. No account required — just your Steam login.",
     "subAuth": "Pick up where you left off — Steam top-up below.",
     "statsServices": "services",
-    "statsDelivery": "delivery",
+    "statsDelivery": "avg. delivery",
     "statsInstant": "instant",
     "statsSuccess": "success rate · 30d",
     "statsAvgOrder": "avg. top-up",
     "statsLive": "FULFILLED",
     "statsLiveSub": "orders completed",
+    "statsOrders": "fulfilled",
     "popularServices": "Popular services",
+    "popularCard": {
+      "sub": "Top up in two taps. No fees on first order."
+    },
+    "popularBadge": "popular",
+    "recentOrders": {
+      "title": "Recent orders",
+      "viewAll": "View all",
+      "last30d": "Last 30 days",
+      "signIn": "Sign in to see your order history",
+      "signInBtn": "Sign in"
+    },
+    "newArrivals": {
+      "title": "New arrivals",
+      "sub": "Recently added to our catalog",
+      "viewAll": "All services"
+    },
+    "newProducts": {
+      "title": "New products",
+      "seeAll": "All services →",
+      "newBadge": "NEW"
+    },
     "stats": {
       "services": "services",
       "delivery": "avg. delivery",
@@ -56,8 +78,9 @@
     "amountLabel": "Choose amount",
     "amountLabelStep": "2 · Choose amount",
     "rateHint": "Rate · 1:1 RUB",
-    "popularFlag": "popular",
+    "popularFlag": "TOP",
     "customAmountPlaceholder": "Enter custom amount",
+    "usePrefill": "Use",
     "amountError": "Enter an amount between 100 and 50 000 ₽",
     "minLabel": "Min – max",
     "minValue": "100 – 50 000 ₽",
@@ -231,6 +254,7 @@
     "amount": "Amount",
     "processingFee": "Processing fee",
     "paid": "Paid",
+    "downloadPdf": "Download PDF",
     "copyId": "Copy ID",
     "copiedId": "Copied!",
     "issuedBy": "Issued by Full Focus Pay · {date}",

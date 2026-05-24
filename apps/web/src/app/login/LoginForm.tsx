@@ -172,9 +172,25 @@ export function LoginForm() {
               }}>
                 {t('codeLabel')}
               </label>
-              <p style={{ margin: '0 0 12px', fontSize: 14, color: 'var(--pay-fg-3)', wordBreak: 'break-all' }}>
-                {t('codeSentTo')}{' '}<strong style={{ color: 'var(--pay-fg-1)' }}>{email}</strong>
-              </p>
+              <div style={{
+                margin: '0 0 12px',
+                padding: '10px 14px',
+                background: 'rgba(242,242,247,0.06)',
+                border: '1px solid var(--pay-border-2)',
+                borderRadius: 'var(--pay-radius-sm)',
+                textAlign: 'center',
+              }}>
+                <p style={{ margin: '0 0 2px', fontSize: 12, color: 'var(--pay-fg-3)' }}>
+                  {t('codeSentTo')}
+                </p>
+                <p style={{
+                  margin: 0, fontSize: 14, fontWeight: 600,
+                  color: 'var(--pay-fg-1)', overflow: 'hidden',
+                  textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+                }}>
+                  {email}
+                </p>
+              </div>
               <input
                 type="text"
                 value={code}

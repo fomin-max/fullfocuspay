@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify'
 import { prisma } from '../lib/prisma.js'
 import * as fp from '../services/foreignpay.js'
 import { config } from '../config.js'
-import { getSessionUser } from '../services/auth.js'
+import { getSessionUser, sendReceipt } from '../services/auth.js'
 
 const SUCCESS_URL = (orderId: string) =>
   `${config.frontUrl}/orders/${orderId}/success`
@@ -190,7 +190,13 @@ export async function orderRoutes(app: FastifyInstance) {
         },
       })
 
-      // usedCount incremented only on payment completion, not here
+      // Save last steam login to user profile (non-blocking)
+      if (userId) {
+        prisma.user.update({
+          where: { id: userId },
+          data: { lastSteamLogin: steamLogin.toLowerCase().trim() },
+        }).catch(() => {})
+      }
 
       const pay = await fp.steamPay({
         steamUsername: steamLogin,
@@ -412,6 +418,21 @@ export async function orderRoutes(app: FastifyInstance) {
               where: { code: order.promoCode },
               data: { usedCount: { increment: 1 } },
             })
+          }
+          // Send receipt email (non-blocking)
+          if (order.email) {
+            const shortId = `FFP-${order.id.slice(-7).toUpperCase()}`
+            sendReceipt({
+              to: order.email,
+              orderId: order.id,
+              shortId,
+              productName: order.productName,
+              userAmount: order.userAmount,
+              amount: order.amount,
+              currency: order.currency,
+              steamLogin: order.steamLogin,
+              createdAt: order.createdAt,
+            }).catch(e => console.error('[receipt]', e))
           }
         } else if (txStatus?.status === 'Expired') {
           await prisma.order.update({ where: { id }, data: { status: 'expired' } })

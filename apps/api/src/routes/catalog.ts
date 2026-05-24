@@ -32,6 +32,35 @@ export async function catalogRoutes(app: FastifyInstance) {
     }
   })
 
+  // Products auto-detected as new by the catalog scanner (stored in DB)
+  app.get('/products/new', async (req: any, reply: any) => {
+    try {
+      const { limit = '12' } = req.query as { limit?: string }
+      const n = Math.min(Math.max(parseInt(limit, 10) || 12, 1), 50)
+
+      const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)
+      const dbRows = await prisma.newProduct.findMany({
+        where: { discoveredAt: { gte: cutoff } },
+        orderBy: { discoveredAt: 'desc' },
+        take: n,
+      })
+
+      if (dbRows.length === 0) return { result: [] }
+
+      // Enrich with full product data from ForeignPay (price, type, etc.)
+      const allProducts = await fp.getProducts() as any[]
+      const byId = new Map(allProducts.map((p: any) => [Number(p.product_id), p]))
+
+      const result = dbRows
+        .map(row => byId.get(row.productId))
+        .filter(Boolean)
+
+      return { result }
+    } catch (e: any) {
+      return reply.code(500).send({ error: { message: e.message, code: 500 } })
+    }
+  })
+
   app.get('/products/:id', async (req: any, reply: any) => {
     try {
       const { id } = req.params as { id: string }
