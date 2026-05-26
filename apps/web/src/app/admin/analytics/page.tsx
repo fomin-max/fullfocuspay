@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import { getUser } from '@/lib/auth'
 import s from './Analytics.module.css'
 
-const ADMIN_EMAIL = 'fullfocusclubru@gmail.com'
+const ADMIN_EMAILS = new Set(['fullfocusclubru@gmail.com', 'korolev@fullfocusclub.ru'])
 const API = process.env.API_URL || 'http://localhost:3001'
 
 type Visit = {
@@ -68,7 +68,7 @@ function HourBar({ byHour }: { byHour: { hour: number; count: number }[] }) {
 
 export default async function AdminAnalyticsPage() {
   const user = await getUser()
-  if (!user || user.email !== ADMIN_EMAIL) return notFound()
+  if (!user || !ADMIN_EMAILS.has(user.email)) return notFound()
 
   const [stats, recent] = await Promise.all([getStats(), getRecent()])
 
