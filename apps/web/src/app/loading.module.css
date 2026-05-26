@@ -1,0 +1,65 @@
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.bone {
+  border-radius: var(--pay-radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--pay-surface-1) 0%,
+    var(--pay-surface-2) 50%,
+    var(--pay-surface-1) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease infinite;
+}
+
+.boneTitle {
+  height: 40px;
+  width: 320px;
+  border-radius: var(--pay-radius-sm);
+}
+
+.boneSub {
+  height: 16px;
+  width: 220px;
+  border-radius: 4px;
+}
+
+.boneText {
+  height: 14px;
+  border-radius: 4px;
+}
+
+.boneWidget {
+  height: 120px;
+  border-radius: var(--pay-radius-lg);
+  width: 100%;
+}
+
+.boneStats {
+  height: 72px;
+  border-radius: var(--pay-radius-lg);
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.boneCard {
+  height: 320px;
+  border-radius: var(--pay-radius-lg);
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .boneTitle {
+    width: 200px;
+  }
+}

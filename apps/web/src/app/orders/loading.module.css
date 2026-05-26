@@ -1,0 +1,49 @@
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.bone {
+  border-radius: var(--pay-radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--pay-surface-1) 0%,
+    var(--pay-surface-2) 50%,
+    var(--pay-surface-1) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease infinite;
+}
+
+.boneTitle {
+  height: 32px;
+  width: 160px;
+}
+
+.boneText {
+  height: 14px;
+  border-radius: 4px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 24px;
+  border-radius: var(--pay-radius-md);
+  background: var(--pay-surface-1);
+  border: 1px solid var(--pay-border-1);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.boneBadge {
+  height: 22px;
+  width: 80px;
+  border-radius: var(--pay-radius-full);
+}

@@ -23,7 +23,7 @@
     "crumbGames": "Games",
     "titleGuest": "Top up Steam.",
     "titleAuth": "Hi, {name}.",
-    "subGuest": "Pay direct in 60 seconds. No account required — just your Steam login.",
+    "subGuest": "Pay direct. No account required — just your Steam login.",
     "subAuth": "Pick up where you left off — Steam top-up below.",
     "statsServices": "services",
     "statsDelivery": "avg. delivery",
@@ -88,7 +88,7 @@
     "payLabelStep": "3 · Pay",
     "payMeta": "RUB · FPS",
     "receiveLabel": "You receive on Steam",
-    "creditedNote": "Credited within ~60s after payment.",
+    "creditedNote": "Credited instantly after payment.",
     "lineAmount": "Amount",
     "lineFee": "Processing fee",
     "linePromo": "Promo discount",
@@ -197,7 +197,7 @@
     "payBtn": "Pay with FPS",
     "payBtnAmount": "Pay {amount} with FPS",
     "payBtnLoading": "Processing…",
-    "disclaimer": "You will be redirected to your bank app to confirm the payment. Delivery in under 60 seconds.",
+    "disclaimer": "You will be redirected to your bank app to confirm the payment. Delivery is instant.",
     "errors": {
       "emailRequired": "Please enter a valid email address",
       "fieldRequired": "Please fill in: {field}",
@@ -331,7 +331,7 @@
     "payBtnAmountCard": "Pay {amount} by card",
     "payBtnLoading": "Processing…",
     "disclaimerSbp": "You will be redirected to your bank app. Top-up arrives instantly after confirmation.",
-    "disclaimerCard": "You will be redirected to a secure card payment page. Top-up arrives within a minute.",
+    "disclaimerCard": "You will be redirected to a secure card payment page. Top-up arrives instantly.",
     "errorGeneric": "Something went wrong. Please try again.",
     "errorNetwork": "Connection error. Check your internet and try again.",
     "trust1": "Instant",
@@ -367,7 +367,7 @@
     "faqs": [
       {
         "q": "How long does a top-up take?",
-        "a": "Usually funds arrive within 60 seconds after FPS payment confirmation. In rare cases Steam may delay the credit by up to 5 minutes."
+        "a": "Funds arrive instantly after FPS payment confirmation. In rare cases Steam may delay the credit by up to 5 minutes."
       },
       {
         "q": "What payment methods are available?",
@@ -399,7 +399,7 @@
     "badge": "Welcome back",
     "title": "Used to top up on Stipay?",
     "body": "Stipay is now Full Focus Pay — same team, same service, even better.",
-    "perk1": "Instant delivery. Under 60 seconds.",
+    "perk1": "Instant delivery.",
     "perk2": "FPS payment. No fees.",
     "perk3": "Same team. 100% same service.",
     "promoLabel": "Exclusive promo code",

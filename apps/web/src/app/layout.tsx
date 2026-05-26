@@ -3,6 +3,7 @@ import localFont from 'next/font/local'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getLocale } from 'next-intl/server'
 import { StipayWelcomeModal } from '@/components/StipayWelcomeModal'
+import { NavigationProgress } from '@/components/NavigationProgress'
 import './globals.css'
 
 const grandisExtended = localFont({
@@ -42,8 +43,8 @@ export async function generateMetadata(): Promise<Metadata> {
       ? 'Full Focus Pay — пополнение зарубежных сервисов'
       : 'Full Focus Pay — top up digital services',
     description: ru
-      ? 'Быстрое пополнение Steam, Discord, ChatGPT и других сервисов через СБП. Доставка за 60 секунд.'
-      : 'Fast top-up for Steam, Discord, ChatGPT and more. Delivery in 60 seconds.',
+      ? 'Мгновенное пополнение Steam, Discord, ChatGPT и других сервисов через СБП.'
+      : 'Instant top-up for Steam, Discord, ChatGPT and more.',
   }
 }
 
@@ -58,6 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     >
       <body>
         <NextIntlClientProvider messages={messages}>
+          <NavigationProgress />
           {children}
           <StipayWelcomeModal />
         </NextIntlClientProvider>
