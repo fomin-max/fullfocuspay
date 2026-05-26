@@ -41,6 +41,15 @@ async function getRecent(): Promise<Visit[]> {
 const SOURCE_LABEL: Record<string, string> = { lklg: 'ЛК Langame', ipad: 'iPad', tv: 'TV', slideshow: 'Слайдшоу', stipay: 'Stipay' }
 const DEVICE_LABEL: Record<string, string> = { mobile: '📱 Mobile', tablet: '📟 Tablet', desktop: '💻 Desktop' }
 
+const VPN_ISP_KEYWORDS = /hosting|datacenter|data center|vpn|relay|cloud|digitalocean|linode|vultr|hetzner|ovh|amazon|google cloud|microsoft azure|cloudflare/i
+
+function vpnLabel(vpn: boolean | null, isp: string | null): string {
+  if (vpn) return '🔴 Да'
+  if (isp && VPN_ISP_KEYWORDS.test(isp)) return '🟡 Возм.'
+  if (vpn === false) return '🟢 Нет'
+  return '—'
+}
+
 function formatDate(iso: string) {
   const d = new Date(iso)
   return d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit' })
@@ -228,7 +237,7 @@ export default async function AdminAnalyticsPage() {
                 <td>{v.os ?? '—'}</td>
                 <td>{v.city ? `${v.city}${v.region ? `, ${v.region}` : ''}` : '—'}</td>
                 <td className={s.isp}>{v.isp ?? '—'}</td>
-                <td>{v.vpn === null ? '—' : v.vpn ? '🔴 Да' : '🟢 Нет'}</td>
+                <td>{vpnLabel(v.vpn, v.isp)}</td>
               </tr>
             ))}
             {recent.length === 0 && (
