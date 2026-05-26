@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.8.0] — 2026-05-26
+
+### Аналитика переходов
+- Новая Prisma-модель `Visit`: `from`, `club?`, `ip?`, `device`, `browser`, `os`, `city`, `region`, `country`, `isp`, `vpn?`, `createdAt`
+- `POST /api/analytics/visit` — записывает визит; geo (ip-api.com) и VPN-детект (proxycheck.io) выполняются параллельно в фоне
+- `GET /api/analytics/stats` — сводка: по источнику, клубу, клуб×источник, по дням (30), устройствам, браузерам, ОС, топ городов, странам, активность по часам (0–23), кол-во VPN
+- `GET /api/analytics/recent?limit=N` — последние визиты с полными данными
+- `VisitTracker` — client component на главной: читает `?from=` и `?club=` из URL, стреляет в API, очищает параметры через `router.replace`
+- Поддерживаемые источники: `lklg` (ЛК Langame), `ipad`, `tv`, `slideshow`, `stipay` (редирект со stipay.ru, без club)
+- Клубы: `komenda`, `electra`, `prosvet`, `vaska`, `tehno`, `sadovaya`, `manta`
+- `/admin/analytics` — закрытая страница (только `fullfocusclubru@gmail.com`, остальным 404): KPI-плашки, таблицы по всем измерениям, бар-чарт активности по часам, таблица последних визитов
+
+### Миграции БД
+- `20260525221007_add_visit` — базовая модель Visit
+- `20260525222450_visit_add_device` — поле device
+- `20260525223137_visit_club_optional` — club → nullable
+- `20260526121905_visit_add_geo` — city, region, country, isp
+- `20260526122251_visit_add_vpn` — vpn Boolean?
+- `20260526125457_visit_add_browser_os` — browser, os
+
 ## [1.7.0] — 2026-05-25
 
 ### Главная — Home Dashboard v3

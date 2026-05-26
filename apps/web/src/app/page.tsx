@@ -4,6 +4,7 @@ import { NavbarServer as Navbar } from '@/components/layout/NavbarServer'
 import { SteamQuickPay } from '@/components/home/SteamQuickPay'
 import { PopularServicesCard } from '@/components/home/PopularServicesCard'
 import { NewArrivalsCard } from '@/components/home/NewArrivalsCard'
+import { VisitTracker } from '@/components/analytics/VisitTracker'
 import { getUser } from '@/lib/auth'
 import s from './Home.module.css'
 
@@ -41,15 +42,22 @@ async function getNewProducts() {
   }
 }
 
-export default async function HomePage() {
-  const [groups, user, t, stats, newProducts] = await Promise.all([
-    getGroups(), getUser(), getTranslations('home'), getStats(), getNewProducts(),
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string>>
+}) {
+  const [groups, user, t, stats, newProducts, sp] = await Promise.all([
+    getGroups(), getUser(), getTranslations('home'), getStats(), getNewProducts(), searchParams,
   ])
   const count = groups.length > 0 ? groups.length : 100
   const displayName = user?.name || user?.email?.split('@')[0] || null
+  const visitFrom = sp.from
+  const visitClub = sp.club
 
   return (
     <div className={s.page}>
+      {visitFrom && <VisitTracker from={visitFrom} club={visitClub} />}
       <Navbar />
 
       <main className={s.main}>

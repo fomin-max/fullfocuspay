@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Visit" ALTER COLUMN "club" DROP NOT NULL;

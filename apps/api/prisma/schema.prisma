@@ -105,3 +105,23 @@ model NewProduct {
   group        String?
   discoveredAt DateTime @default(now())
 }
+
+model Visit {
+  id        String   @id @default(cuid())
+  from      String
+  club      String?
+  ip        String?
+  device    String?
+  browser   String?
+  os        String?
+  city      String?
+  region    String?
+  country   String?
+  isp       String?
+  vpn       Boolean?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([from])
+  @@index([club])
+}
