@@ -3,6 +3,10 @@ import { prisma } from '../lib/prisma.js'
 import * as fp from '../services/foreignpay.js'
 import { config } from '../config.js'
 import { getSessionUser, sendReceipt } from '../services/auth.js'
+import {
+  badRequest, isCurrency, isEmail, isPayType, isPositiveAmount, isProductId,
+  isOptionalPrice, isSteamLogin, isTopupFormData, isUuid,
+} from '../lib/validate.js'
 
 const SUCCESS_URL = (orderId: string) =>
   `${config.frontUrl}/orders/${orderId}/success`
@@ -98,14 +102,18 @@ export async function orderRoutes(app: FastifyInstance) {
     try {
       const { steamLogin } = req.body as { steamLogin: string }
       if (!steamLogin) return reply.code(400).send({ error: { message: 'steamLogin required', code: 400 } })
-      const check = await fp.steamCheck(steamLogin)
+      // Invalid characters can't be a real Steam login — answer "not found" without calling ForeignPay
+      if (!isSteamLogin(steamLogin)) return badRequest(reply, 'Steam account not found')
+      const check = await fp.steamCheck(steamLogin.trim())
       const txId = check.transactionId
       if (!txId) {
         return reply.code(400).send({ error: { message: 'Steam account not found', code: 400 } })
       }
       return { result: { transactionId: txId } }
-    } catch {
-      return reply.code(400).send({ error: { message: 'Steam account not found', code: 400 } })
+    } catch (e: any) {
+      // Upstream failure (403/5xx/network) is not "account not found" — log it and say so
+      req.log.error({ err: e?.message }, 'steam/check upstream error')
+      return reply.code(502).send({ error: { message: 'Steam check temporarily unavailable', code: 502 } })
     }
   })
 
@@ -138,6 +146,11 @@ export async function orderRoutes(app: FastifyInstance) {
       if (!steamLogin || !netAmount || !transactionId) {
         return reply.code(400).send({ error: { message: 'steamLogin, netAmount, transactionId required', code: 400 } })
       }
+      if (!isSteamLogin(steamLogin)) return badRequest(reply, 'invalid steamLogin')
+      if (!isUuid(transactionId)) return badRequest(reply, 'invalid transactionId')
+      if (!isPositiveAmount(netAmount)) return badRequest(reply, 'invalid netAmount')
+      if (!isPayType(payType)) return badRequest(reply, 'invalid payType')
+      if (currency !== undefined && !isCurrency(currency)) return badRequest(reply, 'invalid currency')
 
       // Resolve promo — validate and check per-steamLogin uniqueness
       let resolvedPromo: { code: string; discountPct: number } | null = null
@@ -239,6 +252,10 @@ export async function orderRoutes(app: FastifyInstance) {
       if (!productId || !productName || !email) {
         return reply.code(400).send({ error: { message: 'productId, productName, email required', code: 400 } })
       }
+      if (!isProductId(productId)) return badRequest(reply, 'invalid productId')
+      if (!isEmail(email)) return badRequest(reply, 'invalid email')
+      if (!isOptionalPrice(retailPrice)) return badRequest(reply, 'invalid retailPrice')
+      if (currency !== undefined && !isCurrency(currency)) return badRequest(reply, 'invalid currency')
 
       const userId = await getUserId(req)
 
@@ -299,6 +316,10 @@ export async function orderRoutes(app: FastifyInstance) {
       if (!productId || !productName || !formData) {
         return reply.code(400).send({ error: { message: 'productId, productName, formData required', code: 400 } })
       }
+      if (!isProductId(productId)) return badRequest(reply, 'invalid productId')
+      if (!isTopupFormData(formData)) return badRequest(reply, 'invalid formData')
+      if (!isOptionalPrice(retailPrice)) return badRequest(reply, 'invalid retailPrice')
+      if (currency !== undefined && !isCurrency(currency)) return badRequest(reply, 'invalid currency')
 
       const userId = await getUserId(req)
 
