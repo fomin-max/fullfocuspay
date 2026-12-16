@@ -25,6 +25,23 @@ export async function cached<T>(
   const hit = store.get(key)
   if (hit && Date.now() - hit.at < ttl) return hit.value as T
 
+  // stale-while-revalidate: ForeignPay sometimes takes 10–20 s per request,
+  // so a visitor gets the last good value instantly and the refresh runs in background
+  // (the refresh never rejects when a stale value exists — see catch below)
+  if (hit) {
+    void refresh(key, ttl, load, opts, hit)
+    return hit.value as T
+  }
+  return refresh(key, ttl, load, opts, undefined)
+}
+
+function refresh<T>(
+  key: string,
+  ttl: number,
+  load: () => Promise<T>,
+  opts: { rejectEmpty?: boolean },
+  hit: Entry | undefined,
+): Promise<T> {
   const pending = inflight.get(key)
   if (pending) return pending as Promise<T>
 

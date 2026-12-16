@@ -1,5 +1,5 @@
 import { config } from '../config.js'
-import { alert } from './alerts.js'
+import { alert, alertIfRepeated } from './alerts.js'
 
 const BASE_URL = config.foreignPay.baseUrl
 const TOKEN = config.foreignPay.token
@@ -47,7 +47,7 @@ async function send(what: string, url: string, init: RequestInit, timeoutMs = TI
   try {
     return await fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) })
   } catch (e: any) {
-    alert('fp-network', `ForeignPay недоступен (сеть/таймаут): ${what} — ${e?.message ?? e}`)
+    alertIfRepeated('fp-network', `ForeignPay недоступен (сеть/таймаут), последний запрос: ${what} — ${e?.message ?? e}`)
     throw new Error(`ForeignPay network error: ${e?.message ?? e}`)
   }
 }

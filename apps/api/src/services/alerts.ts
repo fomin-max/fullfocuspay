@@ -26,6 +26,21 @@ export function alert(key: string, text: string, cooldownMs = DEFAULT_COOLDOWN_M
   void sendTelegram(botToken, alertChatId, `🚨 Full Focus Pay\n${body}`)
 }
 
+// Alert only when a problem repeats: a single slow ForeignPay response is normal
+// (they occasionally take 10–20 s), several within the window mean it's really down.
+const repeats = new Map<string, number[]>()
+
+export function alertIfRepeated(key: string, text: string, threshold = 3, windowMs = 10 * 60 * 1000): void {
+  const now = Date.now()
+  const hits = (repeats.get(key) ?? []).filter((t) => now - t < windowMs)
+  hits.push(now)
+  repeats.set(key, hits)
+  console.warn(`[alert-candidate:${key}] (${hits.length}/${threshold}) ${text}`)
+  if (hits.length >= threshold) {
+    alert(key, `${text}\n(${hits.length} сбоев за ${Math.round(windowMs / 60000)} мин)`)
+  }
+}
+
 // From our RU server only ~half of connections to api.telegram.org get through
 // (measured 2026-12-16: 6/12), so retry a few times with a pause.
 const TG_ATTEMPTS = 6
