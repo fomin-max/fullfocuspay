@@ -1,5 +1,5 @@
 import { prisma } from '../lib/prisma.js'
-import * as fp from './foreignpay.js'
+import * as catalog from './catalogCache.js'
 
 // Product IDs that were manually flagged as new before auto-tracking started.
 // These get seeded into NewProduct on the very first run.
@@ -24,7 +24,7 @@ export async function initCatalogScanner() {
 async function runFirstTimeSetup() {
   console.log('[catalog-scanner] First run — seeding baseline...')
 
-  const products = await fp.getProducts() as any[]
+  const products = await catalog.getAllProducts()
 
   // Populate KnownProduct with the full current catalog
   await prisma.knownProduct.createMany({
@@ -54,7 +54,7 @@ async function runFirstTimeSetup() {
 export async function scanCatalog() {
   console.log('[catalog-scanner] Scanning for new products...')
   try {
-    const products = await fp.getProducts() as any[]
+    const products = await catalog.getAllProducts()
 
     const knownIds = new Set(
       (await prisma.knownProduct.findMany({ select: { productId: true } }))

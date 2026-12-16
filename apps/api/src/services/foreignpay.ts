@@ -8,6 +8,8 @@ const STEAM_SBP_TOKEN = config.foreignPay.steamSbpToken
 const STEAM_CARD_TOKEN = config.foreignPay.steamCardToken
 const MAX_RPM = config.foreignPay.maxRequestsPerMinute
 const TIMEOUT_MS = 20_000
+// Full catalog lists are ~3.5 MB and can be slow on ForeignPay's cold cache
+const CATALOG_TIMEOUT_MS = 60_000
 
 // ── Outbound guard ────────────────────────────────────────────────────────────
 // ForeignPay blocks our IP (72h) or disconnects us for "suspicious activity".
@@ -40,10 +42,10 @@ function guardOutbound(what: string) {
   sentAt.push(now)
 }
 
-async function send(what: string, url: string, init: RequestInit): Promise<Response> {
+async function send(what: string, url: string, init: RequestInit, timeoutMs = TIMEOUT_MS): Promise<Response> {
   guardOutbound(what)
   try {
-    return await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) })
+    return await fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) })
   } catch (e: any) {
     alert('fp-network', `ForeignPay недоступен (сеть/таймаут): ${what} — ${e?.message ?? e}`)
     throw new Error(`ForeignPay network error: ${e?.message ?? e}`)
@@ -74,6 +76,7 @@ async function request<T>(
   path: string,
   body?: unknown,
   params?: Record<string, string>,
+  timeoutMs = TIMEOUT_MS,
 ): Promise<T> {
   const url = new URL(`${BASE_URL}${path}`)
   if (params) {
@@ -88,7 +91,7 @@ async function request<T>(
       'Content-Type': 'application/json',
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
-  })
+  }, timeoutMs)
 
   if (!res.ok) return failUpstream('ForeignPay error', what, res)
 
@@ -117,7 +120,7 @@ export function getProducts(type?: 'TOPUP' | 'VOUCHER', currency?: string) {
   const params: Record<string, string> = {}
   if (type) params.type = type
   if (currency) params.currency = currency
-  return request<unknown[]>('GET', '/webhook/v2/merchant/get-products', undefined, params)
+  return request<unknown[]>('GET', '/webhook/v2/merchant/get-products', undefined, params, CATALOG_TIMEOUT_MS)
 }
 
 export function getProduct(type: string, productId: string) {
@@ -130,7 +133,7 @@ export function getProduct(type: string, productId: string) {
 export function getGroups(category?: string) {
   const params: Record<string, string> = {}
   if (category) params.category = category
-  return request<unknown[]>('GET', '/webhook/v2/merchant/get-groups', undefined, params)
+  return request<unknown[]>('GET', '/webhook/v2/merchant/get-groups', undefined, params, CATALOG_TIMEOUT_MS)
 }
 
 export function getGroupForm(group: string) {
