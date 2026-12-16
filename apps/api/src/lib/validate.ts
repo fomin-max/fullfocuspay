@@ -1,4 +1,5 @@
-import * as fp from '../services/foreignpay.js'
+import * as catalog from '../services/catalogCache.js'
+import { recordRejectedRequest } from '../services/alerts.js'
 
 // Everything here guards values that get forwarded to ForeignPay with our token.
 // Garbage from vulnerability scanners (SQLi, path traversal) must be rejected
@@ -15,12 +16,13 @@ export function isProductId(v: unknown): boolean {
   return (typeof v === 'string' && /^\d{1,10}$/.test(v)) || (typeof v === 'number' && Number.isInteger(v) && v > 0)
 }
 
-export function isCurrency(v: unknown): boolean {
-  return typeof v === 'string' && /^[A-Za-z]{3}$/.test(v)
+// ForeignPay supports only these (docs: get-products currency, get-groups category)
+export function isCurrency(v: unknown): v is 'RUB' | 'USD' {
+  return v === 'RUB' || v === 'USD'
 }
 
-export function isCategory(v: unknown): boolean {
-  return typeof v === 'string' && /^[a-z_-]{1,32}$/.test(v)
+export function isCategory(v: unknown): v is 'games' | 'business' {
+  return v === 'games' || v === 'business'
 }
 
 // Steam account names: latin letters, digits, underscore (dot/dash tolerated).
@@ -73,18 +75,26 @@ export function isTopupFormData(v: unknown): v is Record<string, string | number
 }
 
 // Group names are checked against ForeignPay's actual group list (cached).
-const GROUPS_TTL_MS = 10 * 60 * 1000
-let groupsCache: { names: Set<string>; at: number } | null = null
-
 export async function isKnownGroup(name: unknown): Promise<boolean> {
   if (typeof name !== 'string' || name.length === 0 || name.length > 100) return false
-  if (!groupsCache || Date.now() - groupsCache.at > GROUPS_TTL_MS) {
-    const groups = (await fp.getGroups()) as Array<{ group?: string }>
-    groupsCache = { names: new Set(groups.map((g) => g.group).filter(Boolean) as string[]), at: Date.now() }
-  }
-  return groupsCache.names.has(name)
+  return catalog.isKnownGroup(name)
+}
+
+// Product ids must exist in the (cached) catalog with the matching type —
+// blocks id enumeration (/products/1, /2, /3…) from reaching ForeignPay.
+export async function isKnownProduct(id: unknown, type?: string): Promise<boolean> {
+  if (!isProductId(id)) return false
+  return (await catalog.findProduct(String(id), type)) !== null
+}
+
+function clientIp(req: any): string {
+  const real = req?.headers?.['x-real-ip']
+  if (typeof real === 'string' && real) return real
+  return req?.ip === '127.0.0.1' ? 'сайт (SSR)' : (req?.ip ?? '?')
 }
 
 export function badRequest(reply: any, message: string) {
+  const req = reply.request
+  recordRejectedRequest(clientIp(req), String(req?.url ?? '?').split('?')[0], message)
   return reply.code(400).send({ error: { message, code: 400 } })
 }

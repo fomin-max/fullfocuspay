@@ -16,6 +16,12 @@ export const config = {
     steamCardToken: process.env.FOREIGNPAY_STEAM_CARD_TOKEN || '',
     foreignPercentSbp: Number(process.env.FOREIGN_PERCENT_SBP) || 5.5,
     foreignPercentCard: Number(process.env.FOREIGN_PERCENT_CARD) || 7,
+    // Hard cap on ALL outgoing requests to ForeignPay from this server (any source: users, SSR, bots)
+    maxRequestsPerMinute: Number(process.env.FOREIGNPAY_MAX_RPM) || 120,
+  },
+  telegram: {
+    botToken: process.env.TELEGRAM_BOT_TOKEN || '',
+    alertChatId: process.env.TELEGRAM_ALERT_CHAT_ID || '',
   },
   payment: {
     ourPercentSbp: Number(process.env.OUR_PERCENT_SBP) || 2.5,

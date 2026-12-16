@@ -1,10 +1,73 @@
 import { config } from '../config.js'
+import { alert } from './alerts.js'
 
 const BASE_URL = config.foreignPay.baseUrl
 const TOKEN = config.foreignPay.token
 const STEAM_URL = config.foreignPay.steamUrl
 const STEAM_SBP_TOKEN = config.foreignPay.steamSbpToken
 const STEAM_CARD_TOKEN = config.foreignPay.steamCardToken
+const MAX_RPM = config.foreignPay.maxRequestsPerMinute
+const TIMEOUT_MS = 20_000
+
+// ── Outbound guard ────────────────────────────────────────────────────────────
+// ForeignPay blocks our IP (72h) or disconnects us for "suspicious activity".
+// Whatever happens upstream of this file (bots, SSR, bugs), this server never
+// sends more than MAX_RPM requests per minute to them.
+
+export class ForeignPayLimitError extends Error {
+  constructor() { super('ForeignPay outbound limit reached'); this.name = 'ForeignPayLimitError' }
+}
+
+export class ForeignPayHttpError extends Error {
+  constructor(message: string, public status: number) { super(message); this.name = 'ForeignPayHttpError' }
+  /** 400/404/422…: ForeignPay understood the request and said "no" (e.g. account not found) */
+  get isBusinessReject() {
+    return this.status >= 400 && this.status < 500 && ![401, 403, 429].includes(this.status)
+  }
+}
+
+const sentAt: number[] = []
+
+function guardOutbound(what: string) {
+  const now = Date.now()
+  while (sentAt.length && now - sentAt[0] > 60_000) sentAt.shift()
+  if (sentAt.length >= MAX_RPM) {
+    alert('fp-outbound-limit',
+      `Сработал предохранитель: ${MAX_RPM} запросов в ForeignPay за минуту. Новые запросы не отправляются, пока поток не спадёт. Последний: ${what}`,
+      10 * 60 * 1000)
+    throw new ForeignPayLimitError()
+  }
+  sentAt.push(now)
+}
+
+async function send(what: string, url: string, init: RequestInit): Promise<Response> {
+  guardOutbound(what)
+  try {
+    return await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) })
+  } catch (e: any) {
+    alert('fp-network', `ForeignPay недоступен (сеть/таймаут): ${what} — ${e?.message ?? e}`)
+    throw new Error(`ForeignPay network error: ${e?.message ?? e}`)
+  }
+}
+
+async function failUpstream(label: string, what: string, res: Response): Promise<never> {
+  const text = await res.text()
+  const isJson = text.trimStart().startsWith('{') || text.trimStart().startsWith('[')
+
+  if (text.includes('временно ограничен')) {
+    const reqId = text.match(/id=w>([0-9a-f]+)/)?.[1]
+    alert('fp-blocked',
+      `ForeignPay БЛОКИРУЕТ наш IP (страница «Доступ временно ограничен», HTTP ${res.status}).\n` +
+      `Запрос: ${what}${reqId ? `\nID запроса: ${reqId}` : ''}\nПисать в поддержку ForeignPay.`,
+      60 * 60 * 1000)
+  } else if (res.status === 401 || res.status === 403 || res.status === 429 || res.status >= 500) {
+    // 4xx like 400/404 are normal business answers (e.g. "Account Not Found") — no alert
+    alert(`fp-http-${res.status}`, `ForeignPay ответил ${res.status} на ${what}: ${isJson ? text.slice(0, 300) : '(HTML)'}`)
+  }
+
+  // Never pass upstream HTML to our clients
+  throw new ForeignPayHttpError(`${label} ${res.status}${isJson ? `: ${text.slice(0, 300)}` : ''}`, res.status)
+}
 
 async function request<T>(
   method: 'GET' | 'POST',
@@ -16,8 +79,9 @@ async function request<T>(
   if (params) {
     Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v))
   }
+  const what = `${method} ${path}${body && typeof body === 'object' && 'path' in body ? ` (${(body as any).path})` : ''}`
 
-  const res = await fetch(url.toString(), {
+  const res = await send(what, url.toString(), {
     method,
     headers: {
       'Authorization': `Bearer ${TOKEN}`,
@@ -26,17 +90,15 @@ async function request<T>(
     ...(body ? { body: JSON.stringify(body) } : {}),
   })
 
-  if (!res.ok) {
-    const text = await res.text()
-    throw new Error(`ForeignPay error ${res.status}: ${text}`)
-  }
+  if (!res.ok) return failUpstream('ForeignPay error', what, res)
 
   return res.json() as Promise<T>
 }
 
 async function steamRequest<T>(path: string, body: Record<string, unknown>, payType: 'sbp' | 'card' = 'sbp'): Promise<T> {
   const token = payType === 'card' ? STEAM_CARD_TOKEN : STEAM_SBP_TOKEN
-  const res = await fetch(`${STEAM_URL}/${path}`, {
+  const what = `steam/${path.replace(/^steam\//, '')} (${payType})`
+  const res = await send(what, `${STEAM_URL}/${path}`, {
     method: 'POST',
     headers: {
       'X-Partner-ID': token,
@@ -45,10 +107,7 @@ async function steamRequest<T>(path: string, body: Record<string, unknown>, payT
     body: JSON.stringify(body),
   })
 
-  if (!res.ok) {
-    const text = await res.text()
-    throw new Error(`ForeignPay Steam error ${res.status}: ${text}`)
-  }
+  if (!res.ok) return failUpstream('ForeignPay Steam error', what, res)
 
   return res.json() as Promise<T>
 }

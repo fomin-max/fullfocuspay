@@ -4,7 +4,7 @@ import * as fp from '../services/foreignpay.js'
 import { config } from '../config.js'
 import { getSessionUser, sendReceipt } from '../services/auth.js'
 import {
-  badRequest, isCurrency, isEmail, isPayType, isPositiveAmount, isProductId,
+  badRequest, isCurrency, isEmail, isKnownProduct, isPayType, isPositiveAmount,
   isOptionalPrice, isSteamLogin, isTopupFormData, isUuid,
 } from '../lib/validate.js'
 
@@ -111,7 +111,11 @@ export async function orderRoutes(app: FastifyInstance) {
       }
       return { result: { transactionId: txId } }
     } catch (e: any) {
-      // Upstream failure (403/5xx/network) is not "account not found" — log it and say so
+      // ForeignPay understood the request and rejected it (400/404…) → the account really wasn't found
+      if (e instanceof fp.ForeignPayHttpError && e.isBusinessReject) {
+        return reply.code(400).send({ error: { message: 'Steam account not found', code: 400 } })
+      }
+      // Upstream failure (401/403/429/5xx/network/our outbound limit) is not "account not found"
       req.log.error({ err: e?.message }, 'steam/check upstream error')
       return reply.code(502).send({ error: { message: 'Steam check temporarily unavailable', code: 502 } })
     }
@@ -252,7 +256,7 @@ export async function orderRoutes(app: FastifyInstance) {
       if (!productId || !productName || !email) {
         return reply.code(400).send({ error: { message: 'productId, productName, email required', code: 400 } })
       }
-      if (!isProductId(productId)) return badRequest(reply, 'invalid productId')
+      if (!(await isKnownProduct(productId, 'VOUCHER'))) return badRequest(reply, 'unknown productId')
       if (!isEmail(email)) return badRequest(reply, 'invalid email')
       if (!isOptionalPrice(retailPrice)) return badRequest(reply, 'invalid retailPrice')
       if (currency !== undefined && !isCurrency(currency)) return badRequest(reply, 'invalid currency')
@@ -316,7 +320,7 @@ export async function orderRoutes(app: FastifyInstance) {
       if (!productId || !productName || !formData) {
         return reply.code(400).send({ error: { message: 'productId, productName, formData required', code: 400 } })
       }
-      if (!isProductId(productId)) return badRequest(reply, 'invalid productId')
+      if (!(await isKnownProduct(productId, 'TOPUP'))) return badRequest(reply, 'unknown productId')
       if (!isTopupFormData(formData)) return badRequest(reply, 'invalid formData')
       if (!isOptionalPrice(retailPrice)) return badRequest(reply, 'invalid retailPrice')
       if (currency !== undefined && !isCurrency(currency)) return badRequest(reply, 'invalid currency')
