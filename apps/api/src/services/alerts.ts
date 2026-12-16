@@ -23,16 +23,33 @@ export function alert(key: string, text: string, cooldownMs = DEFAULT_COOLDOWN_M
   const { botToken, alertChatId } = config.telegram
   if (!botToken || !alertChatId) return
 
-  fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      chat_id: alertChatId,
-      text: `🚨 Full Focus Pay\n${body}`,
-      disable_web_page_preview: true,
-    }),
-    signal: AbortSignal.timeout(10_000),
-  }).catch((e) => console.error('[alert] telegram send failed:', e?.message))
+  void sendTelegram(botToken, alertChatId, `🚨 Full Focus Pay\n${body}`)
+}
+
+// From our RU server only ~half of connections to api.telegram.org get through
+// (measured 2026-12-16: 6/12), so retry a few times with a pause.
+const TG_ATTEMPTS = 6
+const TG_PAUSE_MS = 5_000
+
+async function sendTelegram(botToken: string, chatId: string, text: string): Promise<void> {
+  let lastErr = ''
+  for (let i = 1; i <= TG_ATTEMPTS; i++) {
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }),
+        signal: AbortSignal.timeout(8_000),
+      })
+      if (res.ok) return
+      lastErr = `HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`
+      if (res.status >= 400 && res.status < 500 && res.status !== 429) break // bad token/chat — retry won't help
+    } catch (e: any) {
+      lastErr = e?.cause?.code || e?.message || String(e)
+    }
+    if (i < TG_ATTEMPTS) await new Promise((r) => setTimeout(r, TG_PAUSE_MS))
+  }
+  console.error(`[alert] telegram send failed after retries: ${lastErr}`)
 }
 
 // ── Spike detector for requests rejected by validation (= someone is scanning us) ──
