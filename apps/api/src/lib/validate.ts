@@ -93,8 +93,16 @@ function clientIp(req: any): string {
   return req?.ip === '127.0.0.1' ? 'сайт (SSR)' : (req?.ip ?? '?')
 }
 
+function safeDecode(s: string): string {
+  try { return decodeURIComponent(s) } catch { return s }
+}
+
 export function badRequest(reply: any, message: string) {
   const req = reply.request
-  recordRejectedRequest(clientIp(req), String(req?.url ?? '?').split('?')[0], message)
+  const url = String(req?.url ?? '?')
+  // A well-formed but missing product/group is a product ForeignPay removed (e.g. Razer Gold),
+  // an old link from a search bot or a stale tab prefetching — not an attack, so it doesn't feed the scan alert.
+  const benign = message.startsWith('unknown ') && !looksMalicious(safeDecode(url))
+  if (!benign) recordRejectedRequest(clientIp(req), url.split('?')[0], message)
   return reply.code(400).send({ error: { message, code: 400 } })
 }

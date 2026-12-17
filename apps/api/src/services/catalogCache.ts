@@ -95,13 +95,14 @@ export async function getProducts(type?: string, currency: Currency = 'RUB') {
   return type ? all.filter((p: any) => p.type === type) : all
 }
 
-/** Product from the cached catalog, or null if no such id/type exists */
+/**
+ * Product from the cached catalog, or null if no such id/type exists.
+ * product_id is unique only within a type: e.g. 658 is both a TOPUP (Honor of Kings)
+ * and a VOUCHER (Mobile Legends), so the type must be part of the lookup.
+ */
 export async function findProduct(id: string | number, type?: string) {
   const all = await getAllProducts('RUB')
-  const p = all.find((x: any) => String(x.product_id) === String(id))
-  if (!p) return null
-  if (type && p.type && p.type !== type) return null
-  return p
+  return all.find((x: any) => String(x.product_id) === String(id) && (!type || x.type === type)) ?? null
 }
 
 export function getProduct(type: string, id: string) {
